@@ -1,0 +1,56 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "pollen-drift",
+  "title": "Pollen Drift",
+  "ja": "粒の進路",
+  "description": "近傍にいる点の方向に折れ線を引き、ひと筆の先端に細い胞子を付ける。",
+  "category": "Spatial",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "粒",
+      "min": 49,
+      "max": 285,
+      "default": 214,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Particles"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Box clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Start each stroke toward a nearby point, then bend it away and tip it with a small spore.",
+  "keywords": [
+    "spores",
+    "pollen",
+    "strokes",
+    "胞子",
+    "花粉",
+    "折れ線"
+  ],
+  "output": "path-group"
+}

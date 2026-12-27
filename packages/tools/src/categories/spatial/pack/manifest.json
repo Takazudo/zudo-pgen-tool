@@ -1,0 +1,80 @@
+{
+  "api": 1,
+  "version": "0.1.0",
+  "id": "pack",
+  "title": "Pack",
+  "ja": "余白に詰める",
+  "description": "空いているところに大きな形から順に詰める。形同士にも間隔を残す。",
+  "category": "Spatial",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "all",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "count",
+      "label": "個数の上限",
+      "type": "number",
+      "min": 12,
+      "max": 220,
+      "step": 1,
+      "default": 114,
+      "labelEn": "Shape limit"
+    },
+    {
+      "id": "size",
+      "label": "最大半径",
+      "type": "number",
+      "min": 30,
+      "max": 145,
+      "step": 1,
+      "default": 91,
+      "labelEn": "Maximum radius"
+    },
+    {
+      "id": "shape",
+      "label": "形",
+      "type": "enum",
+      "options": [
+        "リング",
+        "円盤",
+        "星"
+      ],
+      "default": "リング",
+      "labelEn": "Shape"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Box clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Pack shapes into open space, starting with the largest and leaving a gap between neighbors.",
+  "keywords": [
+    "packing",
+    "rings",
+    "disks",
+    "stars",
+    "余白",
+    "リング",
+    "円盤",
+    "星"
+  ],
+  "output": "path-group"
+}

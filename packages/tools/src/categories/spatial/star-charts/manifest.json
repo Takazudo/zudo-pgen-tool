@@ -1,0 +1,56 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "star-charts",
+  "title": "Star Charts",
+  "ja": "小さな星図",
+  "description": "一定距離以内にある最寄りの仲間を線で結び、長い辺には星を増やす。",
+  "category": "Spatial",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "星",
+      "min": 38,
+      "max": 265,
+      "default": 142,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Stars"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Box clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Link the nearest stars within range and add another star halfway along each long link.",
+  "keywords": [
+    "stars",
+    "constellations",
+    "neighbors",
+    "星",
+    "星座",
+    "近傍"
+  ],
+  "output": "path-group"
+}

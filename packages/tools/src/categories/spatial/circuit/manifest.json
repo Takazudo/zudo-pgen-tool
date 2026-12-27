@@ -1,0 +1,73 @@
+{
+  "api": 1,
+  "version": "0.1.0",
+  "id": "circuit",
+  "title": "Circuit",
+  "ja": "配線を走らせる",
+  "description": "格子上で空いた先へ進み、既に通った交点と指定した枠を避ける。",
+  "category": "Spatial",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "all",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "grid",
+      "label": "ピッチ",
+      "type": "number",
+      "min": 14,
+      "max": 54,
+      "step": 1,
+      "default": 24,
+      "labelEn": "Grid spacing"
+    },
+    {
+      "id": "bend",
+      "label": "曲がりやすさ",
+      "type": "number",
+      "min": 0,
+      "max": 95,
+      "step": 1,
+      "default": 18,
+      "labelEn": "Turn probability"
+    },
+    {
+      "id": "terminal",
+      "label": "端子を描く",
+      "type": "boolean",
+      "default": true,
+      "labelEn": "Draw terminals"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 14,
+      "labelEn": "Box clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Route traces along free grid intersections, steering clear of selected boxes and earlier traces.",
+  "keywords": [
+    "grid",
+    "traces",
+    "terminals",
+    "格子",
+    "配線",
+    "端子"
+  ],
+  "output": "path-group"
+}

@@ -1,0 +1,56 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "mirror-neighbors",
+  "title": "Mirror Neighbors",
+  "ja": "鏡の隣人",
+  "description": "近接グラフを四象限に折り返し、中心を挟んだ隣人を結ぶ。",
+  "category": "Spatial",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "密度",
+      "min": 15,
+      "max": 87,
+      "default": 52,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Density"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Box clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Reflect a network of neighbors into all four quadrants and connect points across the center line.",
+  "keywords": [
+    "reflection",
+    "symmetry",
+    "quadrants",
+    "鏡",
+    "対称",
+    "四象限"
+  ],
+  "output": "path-group"
+}
