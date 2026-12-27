@@ -1,0 +1,28 @@
+{
+  "background": "#e1f696",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "storm-eyes",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 67,
+    "ink": [
+      "#111e29",
+      "#165f53",
+      "#7051bf",
+      "#d64b28"
+    ],
+    "gesture": [],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "n": 9,
+      "gap": 12
+    }
+  }
+}

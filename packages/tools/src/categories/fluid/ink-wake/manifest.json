@@ -1,0 +1,58 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "ink-wake",
+  "title": "Ink Wake",
+  "ja": "後流",
+  "description": "噴出口から出る流線を一度ねじり、流れた距離で帯の太さを変える。",
+  "category": "Fluid",
+  "gesture": "point",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "束",
+      "min": 2,
+      "max": 15,
+      "default": 7,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Bundles"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Twist streams from a row of jets into bands of thick and thin ink lines.",
+  "keywords": [
+    "fluid",
+    "流体",
+    "jet",
+    "wake",
+    "streamline",
+    "噴流",
+    "後流",
+    "流線"
+  ],
+  "output": "path-group"
+}
