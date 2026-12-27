@@ -2,7 +2,7 @@
 
 Only `@takazudo/zudo-pgen-tool` goes to npm. The SDK ships in this package. Paper is an independent runtime dependency. The viewer is a separate static build.
 
-**Owner decision before release.** Confirm the distribution terms for the Tool collection and SDK. The repository and package do not currently declare a Tool license. The notices for viewer materials and Paper cover their respective works.
+The [repository MIT license](LICENSE) covers original Tool code. Keep `packages/tools/LICENSE` identical to it for direct npm packs and versioned releases. The viewer ships this notice as `LICENSE.txt` alongside the separate `paper/LICENSE.txt` and `zudo-patterns-LICENSE.txt` notices.
 
 ## Rehearsal
 

@@ -18,6 +18,9 @@ const write = (file, data) => writeFileSync(join(consumer, file), data);
 const execute = (cmd, args) => execFileSync(cmd, args, { cwd: consumer, stdio: 'inherit' });
 try {
   const manifest = JSON.parse(readFileSync(join(target, 'package.json'), 'utf8'));
+  const license = readFileSync('LICENSE');
+  assert.equal(manifest.license, 'MIT');
+  assert(readFileSync(join(target, 'LICENSE')).equals(license), 'Tool license differs from repository LICENSE');
   const cwd = version ? join(consumer, 'staging') : target;
   if (version) {
     assert.equal(manifest.name, '@takazudo/zudo-pgen-tool');
@@ -28,6 +31,7 @@ try {
     write('staging/package.json', JSON.stringify(manifest, null, 2) + '\n');
     cpSync(join(target, 'dist'), join(cwd, 'dist'), { recursive: true });
     copyFileSync(join(target, 'README.md'), join(cwd, 'README.md'));
+    copyFileSync(join(target, 'LICENSE'), join(cwd, 'LICENSE'));
   }
   // npm 11 returns an array. npm 12 keys the same records by package name.
   const records = Object.values(JSON.parse(execFileSync('npm',
@@ -37,6 +41,7 @@ try {
   assert.equal(pack.filename, 'takazudo-zudo-pgen-tool-' + manifest.version + '.tgz');
   const file = join(consumer, pack.filename);
   assert.equal(pack.integrity, 'sha512-' + hash('sha512', readFileSync(file), 'base64'));
+  assert.equal(pack.files.filter(f => f.path === 'LICENSE').length, 1);
   for (const file of pack.files) {
     assert.match(file.path, /^(package\.json|LICENSE|README\.md|dist\/.+\.(?:js|d\.ts))$/);
   }
@@ -46,6 +51,9 @@ try {
   const tool = lock.packages['node_modules/' + manifest.name];
   assert.equal(tool.version, manifest.version);
   assert.equal(tool.integrity, pack.integrity);
+  const installed = join(consumer, 'node_modules', manifest.name);
+  assert.equal(JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8')).license, 'MIT');
+  assert(readFileSync(join(installed, 'LICENSE')).equals(license), 'Installed Tool license differs from repository LICENSE');
   assert.equal(lock.packages['node_modules/@takazudo/zudo-pgen-paper'].version, '0.1.1');
   copyFileSync('scripts/check-consumer.mjs', join(consumer, 'check.mjs'));
   execute(process.execPath, version ? ['check.mjs', '120'] : ['check.mjs']);

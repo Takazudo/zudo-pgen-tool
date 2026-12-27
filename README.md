@@ -35,3 +35,7 @@ The pack tests use npm to install the published Paper dependency. Synthetic tool
 | `scripts` | Generation, distribution and collection-wide checks |
 
 This workspace follows [zudo-patterns](https://github.com/Takazudo/zudo-patterns) for separate SDK, collection and lab development. The Tool SDK compiles into the single collection package so consumers only need one install. Catalog and loader sources are generated locally and in CI. See [release checks](RELEASE.md) for package rehearsal, viewer artifacts and publication gates.
+
+## License
+
+The original Tool collection, SDK and viewer code are available under the [MIT License](LICENSE). Paper and the viewer materials from zudo-patterns retain their [separate notices](packages/lab/README.md#verification).

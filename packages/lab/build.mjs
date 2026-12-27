@@ -10,6 +10,7 @@ const paper = dirname(createRequire(import.meta.resolve('@takazudo/zudo-pgen-too
   .resolve('@takazudo/zudo-pgen-paper'));
 rmSync(out, { recursive: true, force: true });
 cpSync('web', out, { recursive: true });
+cpSync('../../LICENSE', join(out, 'LICENSE.txt'));
 const modules = { recursive: true, filter: file => statSync(file).isDirectory() || file.endsWith('.js') };
 cpSync(paper, join(out, 'paper'), modules);
 cpSync(join(paper, '../LICENSE'), join(out, 'paper/LICENSE.txt'));

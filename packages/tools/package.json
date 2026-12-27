@@ -2,6 +2,7 @@
   "name": "@takazudo/zudo-pgen-tool",
   "version": "0.0.0",
   "description": "Deterministic drawing tools for zudo-pgen-paper",
+  "license": "MIT",
   "type": "module",
   "sideEffects": false,
   "repository": {
@@ -9,7 +10,7 @@
     "url": "git+https://github.com/Takazudo/zudo-pgen-tool.git",
     "directory": "packages/tools"
   },
-  "files": ["dist"],
+  "files": ["dist", "LICENSE"],
   "main": "./dist/sdk/src/index.js",
   "types": "./dist/sdk/src/index.d.ts",
   "exports": {
