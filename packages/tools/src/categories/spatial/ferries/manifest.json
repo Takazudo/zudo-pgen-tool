@@ -1,0 +1,56 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "ferries",
+  "title": "Ferries",
+  "ja": "渡し船",
+  "description": "近くの港を弧で結び、片側の終点に船着場を置く。",
+  "category": "Spatial",
+  "gesture": "point",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "港",
+      "min": 14,
+      "max": 85,
+      "default": 45,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Ports"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Box clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Bend routes between nearby ports toward the chosen point and mark one landing on each route.",
+  "keywords": [
+    "ports",
+    "arcs",
+    "landing",
+    "港",
+    "弧",
+    "船着場"
+  ],
+  "output": "path-group"
+}

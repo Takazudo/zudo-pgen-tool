@@ -1,0 +1,56 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "city-hops",
+  "title": "City Hops",
+  "ja": "街区を折れる",
+  "description": "近接する点の間を直角に折り、交点だけを正方形で強調する。",
+  "category": "Spatial",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "区画",
+      "min": 26,
+      "max": 156,
+      "default": 95,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Blocks"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Box clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Connect nearby points with right-angle turns. Mark the corners of longer routes with squares.",
+  "keywords": [
+    "blocks",
+    "corners",
+    "squares",
+    "街区",
+    "直角",
+    "正方形"
+  ],
+  "output": "path-group"
+}

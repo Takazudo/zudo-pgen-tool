@@ -1,0 +1,29 @@
+{
+  "background": "#0c302d",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "harp",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 126,
+    "ink": [
+      "#efefb3",
+      "#76d1a7",
+      "#ffbd52",
+      "#f2644d"
+    ],
+    "gesture": [],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "n": 188,
+      "f": 3,
+      "gap": 12
+    }
+  }
+}

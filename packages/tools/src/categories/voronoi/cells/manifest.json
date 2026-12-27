@@ -1,0 +1,84 @@
+{
+  "api": 1,
+  "version": "0.1.0",
+  "id": "cells",
+  "title": "Cells",
+  "ja": "領域を分ける",
+  "description": "選んだ枠の中心とクリック位置を核にし、周囲の補助点を加えて近さで領域を分ける。",
+  "category": "Voronoi",
+  "gesture": "point",
+  "inputs": [
+    {
+      "id": "source",
+      "label": "基準の枠",
+      "geometry": "bounds",
+      "select": "pair",
+      "min": 0,
+      "max": 10,
+      "labelEn": "Reference boxes"
+    },
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "extra",
+      "label": "補助点",
+      "type": "number",
+      "min": 3,
+      "max": 94,
+      "step": 1,
+      "default": 50,
+      "labelEn": "Extra sites"
+    },
+    {
+      "id": "inset",
+      "label": "セル間の隙間",
+      "type": "number",
+      "min": 1,
+      "max": 55,
+      "step": 1,
+      "default": 11,
+      "labelEn": "Cell spacing"
+    },
+    {
+      "id": "dots",
+      "label": "核を示す",
+      "type": "boolean",
+      "default": true,
+      "labelEn": "Show sites"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 14,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Partition the frame by distance to the clicked point, selected box centers and extra random sites.",
+  "keywords": [
+    "Voronoi",
+    "ボロノイ",
+    "partition",
+    "sites",
+    "boxes",
+    "分割",
+    "母点",
+    "枠"
+  ],
+  "output": "path-group"
+}

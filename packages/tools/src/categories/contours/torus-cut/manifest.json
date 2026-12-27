@@ -1,0 +1,66 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "torus-cut",
+  "title": "Torus Cut",
+  "ja": "輪の断面",
+  "description": "同心円の断面に角度方向のうねりを加えて切り出す。",
+  "category": "Contours",
+  "gesture": "point",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "節",
+      "min": 3,
+      "max": 17,
+      "default": 8,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Lobes"
+    },
+    {
+      "id": "r",
+      "label": "半径",
+      "min": 95,
+      "max": 320,
+      "default": 218,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Radius"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Place the center of a ring and trace its cross sections as they undulate around the circumference.",
+  "keywords": [
+    "contours",
+    "等高線",
+    "ring",
+    "torus",
+    "輪",
+    "断面"
+  ],
+  "output": "path-group"
+}

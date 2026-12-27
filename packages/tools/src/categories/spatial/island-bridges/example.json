@@ -1,0 +1,28 @@
+{
+  "background": "#fb4b23",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "island-bridges",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 83,
+    "ink": [
+      "#241f23",
+      "#fff3c6",
+      "#f6b960",
+      "#68231f"
+    ],
+    "gesture": [],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "n": 31,
+      "gap": 12
+    }
+  }
+}

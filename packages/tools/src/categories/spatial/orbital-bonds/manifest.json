@@ -1,0 +1,56 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "orbital-bonds",
+  "title": "Orbital Bonds",
+  "ja": "分子のレンズ",
+  "description": "近い二点から接線の違う二つの弧を描き、細いレンズを作る。",
+  "category": "Spatial",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "原子",
+      "min": 17,
+      "max": 110,
+      "default": 71,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Atoms"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Box clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Outline a slender lens between nearby atoms with two arcs that meet at different angles.",
+  "keywords": [
+    "atoms",
+    "lens",
+    "arcs",
+    "原子",
+    "レンズ",
+    "弧"
+  ],
+  "output": "path-group"
+}

@@ -1,0 +1,28 @@
+{
+  "background": "#121212",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "city-hops",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 84,
+    "ink": [
+      "#f9efe3",
+      "#999999",
+      "#ff5918",
+      "#f7ce72"
+    ],
+    "gesture": [],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "n": 95,
+      "gap": 12
+    }
+  }
+}
