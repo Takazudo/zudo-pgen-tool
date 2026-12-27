@@ -1,0 +1,73 @@
+{
+  "background": "#101822",
+  "layers": [
+    {
+      "id": "headline",
+      "type": "text",
+      "box": [
+        43,
+        75,
+        602,
+        261
+      ]
+    },
+    {
+      "id": "caption",
+      "type": "text",
+      "box": [
+        48,
+        39,
+        379,
+        75
+      ]
+    },
+    {
+      "id": "folio",
+      "type": "text",
+      "box": [
+        875,
+        719,
+        1152,
+        755
+      ]
+    }
+  ],
+  "call": {
+    "api": 1,
+    "tool": "interference",
+    "version": "0.1.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 37,
+    "ink": [
+      "#1e43d4",
+      "#fd552f",
+      "#239b78",
+      "#141e32"
+    ],
+    "gesture": [
+      [
+        314,
+        213
+      ],
+      [
+        910,
+        542
+      ]
+    ],
+    "refs": {
+      "avoid": [
+        "headline",
+        "caption",
+        "folio"
+      ]
+    },
+    "params": {
+      "period": 95,
+      "ratio": 114,
+      "gap": 14
+    }
+  }
+}
