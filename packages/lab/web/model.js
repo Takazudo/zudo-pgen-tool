@@ -77,3 +77,21 @@ export function encode({ call, synthetic = false }) {
   const { version, seed, params, refs, gesture } = call;
   return JSON.stringify({ version, synthetic, seed, params, refs, gesture });
 }
+
+// One pair per line. Preserve precision and reject extra points instead of sampling typed input.
+export function parseGesture(text, kind, frame) {
+  const lines = text.trim().split(/\r?\n/);
+  const [min, max] = { point: [1, 1], drag: [2, 2], stroke: [2, 256] }[kind];
+  if (lines.length < min || lines.length > max) return null;
+  const points = [];
+  for (const line of lines) {
+    const fields = line.split(',').map(value => value.trim());
+    if (fields.length !== 2 || fields.some(value => !/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(value))) {
+      return null;
+    }
+    const point = fields.map(Number);
+    if (point.some((n, axis) => !Number.isFinite(n) || n < 0 || n > frame[axis])) return null;
+    points.push(point);
+  }
+  return points;
+}

@@ -54,7 +54,93 @@ def layout(page):
           .every(node => node.getBoundingClientRect().right <= innerWidth + .5)"""), w
 
 
+def drawer_regression(page, base):
+    page.goto(base + 'tools/bridge')
+    page.locator('.status').wait_for()
+    failures = 0
+    for i in range(12):
+        page.set_viewport_size({'width': 901, 'height': 850})
+        page.locator('aside input').wait_for()
+        page.locator('main').focus()
+        page.set_viewport_size({'width': 900 if i % 2 else 390, 'height': 850})
+        page.keyboard.press('/')
+        page.evaluate('() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))')
+        if not page.locator('dialog[open] input:focus').count():
+            failures += 1
+    print('Drawer focus losses:', failures, '/ 12')
+    assert not failures and page.locator('#menu').get_attribute('aria-controls') == 'drawer'
+    page.set_viewport_size({'width': 901, 'height': 850})
+    page.locator('aside input').wait_for()
+    assert page.locator('#menu').get_attribute('aria-expanded') == 'false'
+
+
+def keyboard_gestures(page, base):
+    for name, points in [('rays', [[0, 480]]), ('bridge', [[20, 40], [500, 420]]),
+                         ('ribbon', [[60, 60], [300, 240.5], [720, 480]])]:
+        page.goto(base + 'tools/' + name)
+        page.locator('.status').wait_for()
+        assert page.locator('textarea').count() == 1, name
+        page.locator('.primary').focus()
+        for _ in range(2):
+            page.keyboard.press('Tab')
+        page.keyboard.press('Enter')
+        page.keyboard.press('Tab')
+        assert page.locator('textarea:focus').count()
+        initial = page.evaluate('location.href')
+        page.evaluate('''() => {
+          window.writes = 0;
+          const replace = history.replaceState.bind(history);
+          history.replaceState = (...args) => { window.writes++; replace(...args); };
+        }''')
+        page.keyboard.press('Control+a')
+        page.keyboard.insert_text('721, -1')
+        page.keyboard.press('Tab')
+        page.keyboard.press('Enter')
+        assert page.locator('textarea:focus[aria-invalid=true]').count()
+        assert page.evaluate('location.href') == initial and page.evaluate('writes') == 0
+        page.keyboard.press('Control+a')
+        page.keyboard.insert_text('\n'.join(f'{x}, {y}' for x, y in points))
+        assert page.evaluate('location.href') == initial and page.evaluate('writes') == 0
+        page.keyboard.press('Tab')
+        page.keyboard.press('Enter')
+        assert settings(page)['gesture'] == points and page.evaluate('writes') == 1
+        page.reload()
+        page.locator('.status').wait_for()
+        assert settings(page)['gesture'] == points
+        assert page.locator('textarea').input_value().splitlines() == [f'{x}, {y}' for x, y in points]
+
+
+def localized_options(page, base):
+    labels = {
+        'spark': ('shape', {'ミックス': 'Mixed', '星': 'Star', '丸': 'Circle', '短線': 'Short line'}),
+        'guilloche': ('style', {'内転': 'Inside', '外転': 'Outside'}),
+        'pack': ('shape', {'リング': 'Ring', '円盤': 'Disc', '星': 'Star'}),
+    }
+    page.goto(base)
+    page.locator('#query').wait_for()
+    available = page.locator('.picture').evaluate_all('nodes => nodes.map(n=>n.dataset.id)')
+    for name, (field, expected) in labels.items():
+        if name not in available:
+            continue
+        page.goto(base + 'tools/' + name)
+        page.locator('.status').wait_for()
+        options = page.locator('.parameter option')
+        assert options.evaluate_all('opts=>Object.fromEntries(opts.map(o=>[o.value,o.text]))') == expected, name
+        raw = list(expected)[1]
+        page.locator('.parameter select').select_option(raw)
+        assert settings(page)['params'][field] == raw
+        page.locator('#locale').click()
+        page.locator('.status').wait_for()
+        assert options.all_text_contents() == list(expected)
+        assert page.locator('.parameter select').input_value() == raw
+        assert settings(page)['params'][field] == raw
+        page.locator('#locale').click()
+        page.locator('.status').wait_for()
+
+
 def fixtures(page, base):
+    drawer_regression(page, base)
+    keyboard_gestures(page, base)
     for lang in ['en', 'ja']:
         if lang == 'ja':
             page.locator('#locale').click()
@@ -124,13 +210,13 @@ def fixtures(page, base):
         page.reload()
         page.locator('.status').wait_for()
         assert settings(page) == params and seed.input_value() == '0'
-        for summary in page.locator('summary').all():
+        for summary in page.locator('.preview summary').all():
             summary.click()
-        page.locator('details').last.locator('pre').wait_for()
+        page.locator('.preview details').last.locator('pre').wait_for()
         assert 'path-group' in page.locator('pre').last.inner_text()
         assert 'const group = run(' in page.locator('pre').nth(1).inner_text()
         with page.expect_download() as download:
-            page.locator('details button').click()
+            page.locator('.preview details button').click()
         assert json.loads(download.value.path().read_text())['type'] == 'path-group'
         page.goto(base + 'tools/bridge?state=bad')
         page.locator('main > .error').wait_for()
@@ -140,6 +226,9 @@ def fixtures(page, base):
 
 
 def products(page, base):
+    localized_options(page, base)
+    page.goto(base)
+    page.locator('#query').wait_for()
     ids = page.locator('.picture').evaluate_all('nodes => nodes.map(n=>n.dataset.id)')
     if not ids:
         assert page.locator('.grid p').count() == 1 and not page.locator('#fixture').is_visible()
@@ -150,6 +239,8 @@ def products(page, base):
     for name in ids:
         page.goto(base + 'tools/' + name)
         page.locator('.status').wait_for()
+        kind = page.locator('.stage canvas').get_attribute('data-kind')
+        assert page.locator('textarea').count() == int(kind != 'run'), name
         assert page.locator('.status').inner_text() and not page.locator('.preview .error').is_visible()
         page.locator('summary').first.click()
         page.wait_for_function("document.querySelector('pre')?.textContent.includes('export')")

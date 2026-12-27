@@ -12,7 +12,7 @@ Open http://127.0.0.1:4173/ and press `/` to search. English and Japanese names,
 
 A card loads the actual tool and example. The lab runs it through the SDK and renders the result with Paper. Preview colors and optional dashed guides are display only. The detail page shows the tool's TypeScript entry point, a runnable package invocation and the complete downloadable path group. Opening a source panel never executes its text.
 
-Use the canvas to place a point, drag between endpoints or draw a stroke. Run repeats the current call. To change paired references, deselect each occupied role before assigning it elsewhere. Create example layers replaces the scene with two closed paths and a text box. Reset example restores the original scene, parameters, seed and gesture.
+Use the canvas to place a point, drag between endpoints or draw a stroke. For keyboard input, expand Enter coordinates. Enter one `x, y` pair per line, then choose Apply coordinates. A point takes one pair, a drag takes two, and a stroke takes 2–256. Drafts and invalid entries leave the current drawing and link unchanged. Run repeats the current call. To change paired references, deselect each occupied role before assigning it elsewhere. Create example layers replaces the scene with two closed paths and a text box. Reset example restores the original scene, parameters, seed and gesture.
 
 Copy link captures the last valid settings in a versioned URL fragment under `#/tools/<id>`. Reopening uses the same catalog version, example and synthetic shape generator. A link carries only control values and layer IDs. Invalid settings fall back to the original example with a warning.
 

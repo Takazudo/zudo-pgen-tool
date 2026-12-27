@@ -1,6 +1,6 @@
 import { eligible, run, suggestRefs } from '@takazudo/zudo-pgen-tool';
 import { source } from './catalog.js';
-import { compactStroke, date, encode, replay, shapes } from './model.js';
+import { compactStroke, date, encode, parseGesture, replay, shapes } from './model.js';
 import { button, category, choice, el, gesture, listen, main, named, paint, t, title } from './ui.js';
 
 const fieldName = field => t(field.labelEn || field.id, field.label);
@@ -8,6 +8,49 @@ const section = label => el('section', {}, el('h2', {}, label));
 const geometry = key => ({
   paths: t('paths', 'パス'), closed: t('closed paths', '閉じたパス'), bounds: t('bounds', '境界枠'),
 })[key];
+
+const englishOptions = new Map([
+  ['ミックス', 'Mixed'], ['星', 'Star'], ['丸', 'Circle'], ['短線', 'Short line'],
+  ['内転', 'Inside'], ['外転', 'Outside'], ['リング', 'Ring'], ['円盤', 'Disc'],
+]);
+
+function coordinateEditor(kind, call, execute) {
+  const count = { point: '1', drag: '2', stroke: '2–256' }[kind];
+  const [w, h] = call.frame;
+  const instructions = t(
+    'Enter ' + count + (kind === 'point' ? ' pair' : ' pairs') +
+      ' (x, y), one per line. X ranges from 0 to ' + w + ' and Y from 0 to ' + h + '.',
+    '1行に x, y の形式で' + count + '行入力してください。X は 0〜' + w + '、Y は 0〜' + h + ' です。');
+  const field = el('textarea', { id: 'points', rows: kind === 'stroke' ? 5 : 2, spellcheck: false });
+  field.setAttribute('aria-describedby', 'point-help point-error');
+  const error = el('div', { id: 'point-error', role: 'alert', className: 'error', hidden: true });
+  function sync() {
+    field.value = call.gesture.map(pair => pair.join(', ')).join('\n');
+    field.removeAttribute('aria-invalid');
+    error.hidden = true;
+    error.textContent = '';
+  }
+  const apply = button(t('Apply coordinates', '座標を適用'), () => {
+    const points = parseGesture(field.value, kind, call.frame);
+    if (!points) {
+      error.textContent = t('Invalid coordinates. ', '座標が無効です。') + instructions;
+      error.hidden = false;
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
+      return;
+    }
+    call.gesture = points;
+    sync();
+    execute();
+  });
+  apply.type = 'button';
+  sync();
+  const panel = el('details', { className: 'coordinates' },
+    el('summary', {}, t('Enter coordinates', '座標を入力')),
+    el('label', { htmlFor: field.id }, gesture(kind) + ' (x, y)'),
+    el('small', { id: 'point-help' }, instructions), field, error, apply);
+  return { panel, sync };
+}
 
 function parameter(field, params) {
   const { id, type, min, max, step } = field;
@@ -32,7 +75,8 @@ function parameter(field, params) {
     control = el('input', { type: 'checkbox', checked: params[id] });
     control.oninput = () => { params[id] = control.checked; };
   } else {
-    control = choice(label, field.options.map(option => [option, option]), params[id]);
+    control = choice(label, field.options.map(option =>
+      [option, t(englishOptions.get(option) ?? option, option)]), params[id]);
     control.oninput = () => { params[id] = control.value; };
   }
   row.prepend(el('label', {}, label, control));
@@ -185,8 +229,8 @@ export function detail(tool, example, encoded) {
       share.textContent = t('Copy link', 'リンクをコピー');
       const path = '#/tools/' + row.id;
       const settings = encode(state);
-      history.replaceState(null, '', settings === encode(example) ? path :
-        path + '?' + new URLSearchParams({ state: settings }));
+      const hash = settings === encode(example) ? path : path + '?' + new URLSearchParams({ state: settings });
+      if (location.hash !== hash) history.replaceState(null, '', hash);
     } catch (error) {
       errors.textContent = (error.code ? error.code + ' · ' : '') + error.message;
       errors.hidden = false;
@@ -195,8 +239,10 @@ export function detail(tool, example, encoded) {
     inspector.show();
   }
 
+  const editor = row.gesture === 'run' ? null : coordinateEditor(row.gesture, call, execute);
   listen(canvas, row.gesture, frame, points => {
     call.gesture = compactStroke(points);
+    editor.sync();
     execute();
   }, redraw);
   guides.onchange = redraw;
@@ -208,6 +254,7 @@ export function detail(tool, example, encoded) {
   reset.type = 'button';
   controls.append(el('div', { className: 'tools' }, el('button', { className: 'primary' },
     t('Run', '実行')), reset));
+  if (editor) controls.append(editor.panel);
   const panel = section(t('Parameters', 'パラメーター'));
   const seed = el('input', { type: 'number', min: 0, max: 4294967295, step: 1,
     value: call.seed, required: true, disabled: !row.seeded });

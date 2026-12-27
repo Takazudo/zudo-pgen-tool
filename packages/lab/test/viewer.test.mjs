@@ -5,7 +5,7 @@ import { resolve, run, suggestRefs } from '@takazudo/zudo-pgen-tool';
 import { catalog, loadTool } from '../fixture-dist/catalog.js';
 import { loadTool as loadProduct } from '@takazudo/zudo-pgen-tool/loaders';
 import { catalog as products, fixtures } from '../dist/catalog.js';
-import { compactStroke, date, encode, replay, search, shapes, sorted } from '../web/model.js';
+import { compactStroke, date, encode, parseGesture, replay, search, shapes, sorted } from '../web/model.js';
 
 test('date modes keep ties and unknowns in catalog order', () => {
   const rows = [
@@ -78,4 +78,19 @@ test('each fixture runs with real SDK and each manifest accepts generated refere
     state.call.refs = suggestRefs(row, state.layers);
     resolve(row, state.layers, state.call);
   }
+});
+
+test('coordinate entry accepts frame edges and precise pairs and rejects malformed or extra points', () => {
+  const frame = [720, 480];
+  const line = '0, 480\n720, 0';
+  assert.deepEqual(parseGesture('.5, 1e-7', 'point', frame), [[.5, 1e-7]]);
+  assert.deepEqual(parseGesture(line, 'drag', frame), [[0, 480], [720, 0]]);
+  const stroke = Array(128).fill(line).join('\n');
+  assert.equal(parseGesture(stroke, 'stroke', frame).length, 256);
+  assert.equal(parseGesture(stroke + '\n1, 2', 'stroke', frame), null);
+  for (const text of ['', '0,', ',0', '1,2,3', '1e999,2', '0, -1', '721, 0', '0, 481', line]) {
+    assert.equal(parseGesture(text, 'point', frame), null);
+  }
+  assert.equal(parseGesture('1,2', 'stroke', frame), null);
+  assert.equal(parseGesture('1,2', 'drag', frame), null);
 });

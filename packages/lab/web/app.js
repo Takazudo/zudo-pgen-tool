@@ -65,10 +65,11 @@ menu.onclick = () => {
   drawer.showModal();
 };
 drawer.onclose = () => {
+  if (drawer.open) return;
   menu.setAttribute('aria-expanded', 'false');
   if (drawer.querySelector('nav')) $('#sidebar').append(drawer.querySelector('nav'));
 };
-matchMedia('(min-width: 901px)').onchange = () => drawer.close();
+matchMedia('(min-width: 901px)').onchange = event => { if (event.matches) drawer.close(); };
 $('.skip').onclick = event => { event.preventDefault(); main.focus(); };
 $('#locale').onclick = () => {
   root.lang = t('ja', 'en');
