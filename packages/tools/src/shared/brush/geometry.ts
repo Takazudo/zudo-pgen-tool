@@ -1,5 +1,5 @@
 import {
-  add, measurePath, point, polar, subtract, type Point as PaperPoint,
+  add, distance, point, polar, subtract, type Point as PaperPoint,
 } from '@takazudo/zudo-pgen-paper';
 import type { Point, ToolContext } from '../../sdk.js';
 
@@ -20,8 +20,30 @@ export function disc(center: PaperPoint, radius: number, sides = 18): Point[] {
 }
 
 export function measure(points: readonly Point[]) {
-  const path = measurePath({ points: points.map(vector), closed: false });
-  const at = (fraction: number) => path.at(fraction * path.length).point;
+  const anchors = points.map(vector);
+  const last = anchors.length - 1;
+  const offsets = new Float64Array(anchors.length);
+  for (let i = 1; i <= last; i++) {
+    offsets[i] = offsets[i - 1] + distance(anchors[i - 1], anchors[i]);
+  }
+
+  function at(fraction: number) {
+    const target = Math.min(1, Math.max(0, fraction)) * offsets[last];
+    // Find the first edge ending beyond the target, keeping the last edge at t=1.
+    let end = 1;
+    let upper = last;
+    while (end < upper) {
+      const mid = Math.floor((end + upper) / 2);
+      if (offsets[mid] > target) upper = mid;
+      else end = mid + 1;
+    }
+    // Always interpolate from the edge start. Measuring from the nearer end
+    // changes rounding at reversals, where the heading depends on the last bit.
+    const start = anchors[end - 1];
+    const span = offsets[end] - offsets[end - 1];
+    const ratio = span === 0 ? 0 : (target - offsets[end - 1]) / span;
+    return add(start, subtract(anchors[end], start), ratio);
+  }
 
   // Brush headings span 0.6% of the total length, smoothing corners across edges.
   function heading(t: number) {

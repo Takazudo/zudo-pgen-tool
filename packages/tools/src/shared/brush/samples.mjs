@@ -17,6 +17,40 @@ function range(p) {
   return p.min + '–' + p.max + ' (step ' + p.step + ')';
 }
 
+function usage(manifest) {
+  const hints = {
+    braid: ['Draw a single freehand stroke.', '自由な線を一本引く。'],
+    fray: ['Select the contours and drag from the area you want to fray.',
+      '輪郭を選び、ほぐしたい部分から引っ張る。'],
+    kaleido: ['Draw an arc away from the center of the frame.', '画面の中心から離れた場所で弧を描く。'],
+    shatter: ['Select the paths and drag from the break point in the direction the shards should fly.',
+      'パスを選び、砕く場所から破片を飛ばす方向へドラッグする。'],
+    spark: ['Sweep the pointer as if drawing with a brush.', '筆を走らせるように描く。'],
+  };
+  const [en, ja] = hints[manifest.id] ?? ['Draw a freehand stroke.', '自由な線を引く。'];
+  const english = [en];
+  const japanese = [ja];
+  if (manifest.gesture === 'stroke') {
+    english.push('Use 2–256 points.');
+    japanese.push('線は2〜256点で指定する。');
+  }
+  const source = manifest.inputs.find(slot => slot.id === 'source');
+  if (source?.min === 0) {
+    if (source.max === 1) {
+      english.push('An explicit source replaces the stroke with its first contour.');
+      japanese.push('参照する線を指定すると、手描きの線の代わりに最初の輪郭を使う。');
+    } else {
+      english.push('An explicit selection replaces the stroke with up to eight evenly selected contours.');
+      japanese.push('参照する線を指定すると、手描きの線の代わりに輪郭を最大8本まで等間隔に選んで使う。');
+    }
+  }
+  if (manifest.inputs.some(slot => slot.id === 'avoid')) {
+    english.push('Confirm bounds to keep clear. The gap sets extra clearance in drawing units.');
+    japanese.push('避ける枠を指定し、枠からの余白を描画単位で設定する。');
+  }
+  return [english.join(' '), '', japanese.join('')];
+}
+
 for (const m of catalog.filter(entry => entry.category === 'Brush')) {
   const tool = await loadTool(m.id);
   const { layers, call, background } = await tool.loadExample();
@@ -26,17 +60,6 @@ for (const m of catalog.filter(entry => entry.category === 'Brush')) {
   const paper = '<rect width="100%" height="100%" fill="' + background + '"/>';
   await writeFile(join(directory, m.id + '.svg'), svg.replace('</title>', '</title>' + paper));
   const vertices = result.paths.reduce((n, p) => n + p.points.length, 0);
-  const instructions = m.gesture === 'drag'
-    ? 'Select the source paths and drag from the area you want to affect toward the destination.'
-    : 'Draw one continuous stroke with 2–256 points.';
-  const source = m.inputs.find(slot => slot.id === 'source');
-  const notes = [instructions];
-  if (source?.min === 0) notes.push(source.max === 1
-    ? 'An explicit source replaces the stroke with its first contour.'
-    : 'An explicit selection replaces the stroke. Up to eight contours are sampled across the selection.');
-  if (m.inputs.some(slot => slot.id === 'avoid')) {
-    notes.push('Confirm bounds to keep clear. The gap sets extra clearance in drawing units.');
-  }
   const page = [
     '# ' + m.title + ' / ' + m.ja,
     '',
@@ -46,13 +69,15 @@ for (const m of catalog.filter(entry => entry.category === 'Brush')) {
     '',
     '![' + m.title + '](' + m.id + '.svg)',
     '',
-    notes.join(' '),
+    '## How to use / 使い方',
+    '',
+    ...usage(m),
     '',
     '| Parameter | English | 日本語 | Values | Example |',
     '| --- | --- | --- | --- | --- |',
     ...m.params.map(p => '| ' + [p.id, p.labelEn, p.label, range(p), call.params[p.id]].join(' | ') + ' |'),
     '',
-    '## Example',
+    '## Example / 使用例',
     '',
     'Brush · ' + m.id + ' v' + m.version + ' · ' + width + ' × ' + height +
       ' · ' + (m.seeded ? 'Seed ' + call.seed : 'Seed independent') +

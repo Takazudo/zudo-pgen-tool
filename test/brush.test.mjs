@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
-import { run, toDrawing } from '../packages/tools/dist/sdk/src/index.js';
+import { defaultParams, run, toDrawing } from '../packages/tools/dist/sdk/src/index.js';
 import { catalog } from '../packages/tools/dist/tools/src/generated/catalog.js';
 import { loadTool } from '../packages/tools/dist/tools/src/generated/loaders.js';
 
@@ -160,4 +160,52 @@ test('Brush limits apply to large confirmed sources and clipped output', async (
   assert.throws(() => run(ruler, [zigzag, mask], {
     ...sample.call, refs: { source: [zigzag.id], avoid: [mask.id] },
   }), { code: 'LIMIT' });
+});
+
+// A change in the arithmetic order can flip the normal at a reversal or
+// nudge a flag across a half-thousandth boundary before SDK quantization.
+const reversal = y => [[300, y], [600, y], [300, y]];
+const precisionCases = [
+  ['ruler', reversal(400), 'df3699b4b79274a5f27d71b677ab2d2a2d2a4bdc7015347e775bfe556a738885'],
+  ['braid', reversal(400), '8b5f32db23ad55197134002cf7210c09f99c4333f5883bcdfdb14b01c0d16ecc'],
+  ['fan-stroke', reversal(400), '6f23b721f8ba226aacb0db8a5186d7606f465d3e6212db94b45e1106ee29b666'],
+  ['fan-stroke', reversal(100), '447d3943167ff962acbc4b53b60d7ffd33615ab58d69ea800f67c1bc8226b81a'],
+  ['kite-string', reversal(400), '534a3d1f13fd1d9fef9ad611cd70b5523f8c9adc5e228cc7f1855ffb1804b21f'],
+  ['signal-flags', [[100, 60], [800, 109]], 'a225bdfcdadc0e2c0303e0f6ff1ba856ac76f585cae2f8de2429bc22f15dc07e'],
+];
+
+for (const [id, points, original] of precisionCases) {
+  for (const mode of id === 'braid' ? ['gesture'] : ['gesture', 'reference']) {
+    test('Brush interpolation / ' + id + ' / y=' + points[0][1] + ' / ' + mode, async () => {
+      const tool = await loadTool(id);
+      const { call } = await tool.loadExample();
+      const refs = Object.fromEntries(tool.manifest.inputs.map(slot => [slot.id, []]));
+      const layers = [];
+      if (mode === 'reference') {
+        refs.source = ['rail'];
+        layers.push({ id: 'rail', type: 'path', paths: [{ closed: false, points }] });
+      }
+      const variant = {
+        ...call, seed: 42, frame: [1200, 800], params: defaultParams(tool.manifest), refs,
+        gesture: mode === 'reference' ? [[100, 100], [200, 200]] : points,
+      };
+      const result = run(tool, layers, variant);
+      if (id === 'ruler') assert.deepEqual(result.paths[84].points.at(-1), [600, 324.96]);
+      if (id === 'fan-stroke' && points[0][1] === 100) assert.equal(result.paths.length, 304);
+      if (id === 'signal-flags') assert.equal(result.paths[23].points[2][0], 447.813);
+      assert.equal(digest(result), original);
+      assert.equal(digest(run(tool, layers, variant)), original);
+    });
+  }
+}
+
+test('Brush interpolation handles stationary and repeated endpoint samples', async () => {
+  const tool = await loadTool('ruler');
+  const { call } = await tool.loadExample();
+  const draw = gesture => run(tool, [], { ...call, gesture });
+  const a = [300, 400], b = [600, 400];
+  assert.deepEqual(draw([a, a, b, b]), draw([a, b]));
+  const stationary = draw([a, a, a]);
+  assert.deepEqual(stationary.paths[0].points, [a, [300, 512]]);
+  assert.deepEqual(draw([a, a]), stationary);
 });
