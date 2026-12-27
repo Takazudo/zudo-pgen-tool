@@ -1,0 +1,38 @@
+{
+  "name": "@takazudo/zudo-pgen-tool",
+  "version": "0.0.0",
+  "description": "Deterministic drawing tools for zudo-pgen-paper",
+  "type": "module",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Takazudo/zudo-pgen-tool.git",
+    "directory": "packages/tools"
+  },
+  "files": ["dist"],
+  "main": "./dist/sdk/src/index.js",
+  "types": "./dist/sdk/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/sdk/src/index.d.ts",
+      "default": "./dist/sdk/src/index.js"
+    },
+    "./catalog": {
+      "types": "./dist/tools/src/generated/catalog.d.ts",
+      "default": "./dist/tools/src/generated/catalog.js"
+    },
+    "./loaders": {
+      "types": "./dist/tools/src/generated/loaders.d.ts",
+      "default": "./dist/tools/src/generated/loaders.js"
+    },
+    "./tools/*": {
+      "types": "./dist/tools/src/generated/tools/*.d.ts",
+      "default": "./dist/tools/src/generated/tools/*.js"
+    },
+    "./examples/*": {
+      "types": "./dist/tools/src/generated/examples/*.d.ts",
+      "default": "./dist/tools/src/generated/examples/*.js"
+    }
+  },
+  "dependencies": { "@takazudo/zudo-pgen-paper": "0.1.1" }
+}
