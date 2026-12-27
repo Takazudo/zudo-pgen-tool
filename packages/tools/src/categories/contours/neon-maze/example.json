@@ -1,0 +1,28 @@
+{
+  "background": "#e1d5ff",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "neon-maze",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 97,
+    "ink": [
+      "#463384",
+      "#13162b",
+      "#ef441b",
+      "#636bd4"
+    ],
+    "gesture": [],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "k": 35,
+      "gap": 12
+    }
+  }
+}

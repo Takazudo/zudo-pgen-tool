@@ -1,0 +1,56 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "liquid-checks",
+  "title": "Liquid Checks",
+  "ja": "溶けた市松",
+  "description": "二軸の波を掛け合わせ、中央で市松の軸を曲げる。",
+  "category": "Contours",
+  "gesture": "point",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "r",
+      "label": "幅",
+      "min": 27,
+      "max": 92,
+      "default": 56,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Width"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Place the center of a bend in a checkerboard made by multiplying two perpendicular waves.",
+  "keywords": [
+    "contours",
+    "等高線",
+    "checkerboard",
+    "waves",
+    "市松",
+    "波"
+  ],
+  "output": "path-group"
+}
