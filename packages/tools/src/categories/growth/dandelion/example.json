@@ -1,0 +1,33 @@
+{
+  "background": "#0c302d",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "dandelion",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 117,
+    "ink": [
+      "#efefb3",
+      "#76d1a7",
+      "#ffbd52",
+      "#f2644d"
+    ],
+    "gesture": [
+      [
+        600,
+        400
+      ]
+    ],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "n": 47,
+      "gap": 12
+    }
+  }
+}

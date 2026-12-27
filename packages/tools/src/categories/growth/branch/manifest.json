@@ -1,0 +1,75 @@
+{
+  "api": 1,
+  "version": "0.1.0",
+  "id": "branch",
+  "title": "Branch",
+  "ja": "枝分かれ",
+  "description": "根から二股に枝を伸ばす。障害物の手前で曲がり、進めない枝を止める。",
+  "category": "Growth",
+  "gesture": "drag",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "depth",
+      "label": "分岐の深さ",
+      "type": "number",
+      "min": 3,
+      "max": 9,
+      "step": 1,
+      "default": 8,
+      "labelEn": "Branching depth"
+    },
+    {
+      "id": "angle",
+      "label": "開く角度",
+      "type": "number",
+      "min": 12,
+      "max": 80,
+      "step": 1,
+      "default": 32,
+      "labelEn": "Spread angle"
+    },
+    {
+      "id": "buds",
+      "label": "先端に実を結ぶ",
+      "type": "boolean",
+      "default": true,
+      "labelEn": "Fruit at the tips"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 14,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Grow a forked tree from the drag origin. Branches turn before obstacles and stop when all directions are blocked.",
+  "keywords": [
+    "tree",
+    "fork",
+    "buds",
+    "avoidance",
+    "木",
+    "分岐",
+    "実",
+    "回避"
+  ],
+  "output": "path-group"
+}
