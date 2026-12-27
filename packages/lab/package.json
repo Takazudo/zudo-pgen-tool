@@ -1,0 +1,6 @@
+{
+  "name": "@takazudo/zudo-pgen-tool-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@takazudo/zudo-pgen-tool": "workspace:*" }
+}

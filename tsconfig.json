@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "NodeNext",
+    "rootDir": "packages",
+    "outDir": "packages/tools/dist",
+    "declaration": true,
+    "strict": true,
+    "noEmitOnError": true,
+    "exactOptionalPropertyTypes": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["packages/sdk/src/**/*.ts", "packages/tools/src/**/*.ts"]
+}

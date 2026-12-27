@@ -1,0 +1,6 @@
+packages:
+  - packages/*
+minimumReleaseAgeExclude:
+  - '@takazudo/zudo-pgen-paper@0.1.1'
+strictDepBuilds: true
+verifyDepsBeforeRun: false

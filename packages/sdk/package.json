@@ -1,0 +1,6 @@
+{
+  "name": "@takazudo/zudo-pgen-tool-sdk",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@takazudo/zudo-pgen-paper": "0.1.1" }
+}
