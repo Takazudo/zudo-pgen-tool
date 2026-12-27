@@ -134,3 +134,18 @@ test('Spring Vines rejects oversized sources, strokes, clipped fragments and off
   assert.throws(() => draw([[50_000, 300], [50_000, 500]]), { code: 'LIMIT' });
   assert.ok(draw([[300, 100], [900, 100]]).paths.length > 1);
 });
+
+test('Spring Vines preserves the middle curl when a stroke doubles back exactly', async () => {
+  const tool = await loadTool('spring-vines');
+  const { call } = await tool.loadExample();
+  const gesture = [[0, 0], [1200, 800], [0, 0]];
+  const request = { ...call, gesture, seed: 0, ink: ['#123456'], params: { n: 7, gap: 0 } };
+  const result = run(tool, [], request);
+  assert.equal(result.paths.length, 15);
+  assert.equal(result.paths.reduce((sum, path) => sum + path.points.length, 0), 862);
+  assert.equal(digest(result), '950d7c5fd38fd86d977f28df7f91b5c55b511b95af0937489badb4cbe277ddef');
+
+  const layer = { id: 'fold', type: 'path', paths: [{ points: gesture, closed: false }] };
+  const refs = { source: ['fold'], avoid: [] };
+  assert.deepEqual(run(tool, [layer], { ...request, refs, gesture: [[0, 0], [1, 1]] }), result);
+});

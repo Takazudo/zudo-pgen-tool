@@ -1,5 +1,5 @@
 import {
-  add, measurePath, mixPoint, polar, type Point as PaperPoint,
+  add, distance, mixPoint, polar, subtract, type Point as PaperPoint,
 } from '@takazudo/zudo-pgen-paper';
 import type { Point } from '../../sdk.js';
 
@@ -26,8 +26,29 @@ export function circle(center: Point, radius: number, sides = 18): Point[] {
 
 /** Measure once. The original direction spans 0.6% of the path, smoothing corners. */
 export function guide(points: readonly Point[]) {
-  const measure = measurePath({ points: points.map(paper), closed: false });
-  const at = (t: number) => tuple(measure.at(t * measure.length).point);
+  const anchors = points.map(paper);
+  const offsets = new Float64Array(anchors.length);
+  for (let i = 1; i < anchors.length; i++) {
+    offsets[i] = offsets[i - 1] + distance(anchors[i - 1], anchors[i]);
+  }
+  const last = anchors.length - 1;
+  function at(t: number): Point {
+    const target = offsets[last] * Math.max(0, Math.min(t, 1));
+    // Find the first segment ending beyond the target, skipping repeated anchors.
+    let end = 1, upper = last;
+    while (end < upper) {
+      const mid = Math.floor((end + upper) / 2);
+      if (offsets[mid] > target) upper = mid;
+      else end = mid + 1;
+    }
+    // At a reversal the direction samples nearly cancel. Measuring from the nearer
+    // endpoint or normalizing a tangent changes rounding and can flip the curl.
+    const start = end - 1;
+    const span = offsets[end] - offsets[start];
+    const fraction = span === 0 ? 0 : (target - offsets[start]) / span;
+    const delta = subtract(anchors[end], anchors[start]);
+    return tuple(add(anchors[start], delta, fraction));
+  }
   function angle(t: number) {
     const [x, y] = at(t - 0.003);
     const [x2, y2] = at(t + 0.003);
