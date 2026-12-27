@@ -1,0 +1,67 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "trellis",
+  "title": "Trellis",
+  "ja": "枝の記憶",
+  "description": "二分岐を世代ごとに繰り返し、末端だけを丸い実にする。",
+  "category": "Growth",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "世代",
+      "min": 3,
+      "max": 8,
+      "default": 7,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Generations"
+    },
+    {
+      "id": "angle",
+      "label": "枝の角度",
+      "min": 12,
+      "max": 57,
+      "default": 33,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Branch angle"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Split each branch in two every generation and place round fruit only at the tips of the last generation.",
+  "keywords": [
+    "tree",
+    "branches",
+    "fruit",
+    "木",
+    "枝",
+    "分岐",
+    "実"
+  ],
+  "output": "path-group"
+}

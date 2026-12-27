@@ -1,0 +1,66 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "half-turn",
+  "title": "Half Turn",
+  "ja": "片面の帯",
+  "description": "一周する間に断面を半回転させ、両端を入れ替えてつなぐ。",
+  "category": "Projection",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "筋",
+      "min": 8,
+      "max": 83,
+      "default": 43,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Strands"
+    },
+    {
+      "id": "k",
+      "label": "半回転",
+      "min": 1,
+      "max": 9,
+      "default": 3,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Half turns"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Twist a ribbon in half turns around a ring. An odd number of half turns swaps the edges at the seam.",
+  "keywords": [
+    "ribbon",
+    "Möbius",
+    "twist",
+    "帯",
+    "メビウス",
+    "ねじれ"
+  ],
+  "output": "path-group"
+}

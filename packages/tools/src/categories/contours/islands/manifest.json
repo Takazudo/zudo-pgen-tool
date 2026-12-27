@@ -1,0 +1,75 @@
+{
+  "api": 1,
+  "version": "0.1.0",
+  "id": "islands",
+  "title": "Islands",
+  "ja": "等高線を溶かす",
+  "description": "枠の中心ごとに山を作る。山同士が近づく場所で等高線がつながる。",
+  "category": "Contours",
+  "gesture": "point",
+  "inputs": [
+    {
+      "id": "source",
+      "label": "基準の枠",
+      "geometry": "bounds",
+      "select": "pair",
+      "min": 1,
+      "max": 10,
+      "labelEn": "Source bounds"
+    },
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "levels",
+      "label": "等高線の数",
+      "type": "number",
+      "min": 4,
+      "max": 27,
+      "step": 1,
+      "default": 17,
+      "labelEn": "Contour levels"
+    },
+    {
+      "id": "radius",
+      "label": "山の広がり",
+      "type": "number",
+      "min": 65,
+      "max": 310,
+      "step": 1,
+      "default": 167,
+      "labelEn": "Peak spread"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 14,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Place a peak alongside the peaks at the centers of the selected bounds. Nearby hills share contour lines.",
+  "keywords": [
+    "contours",
+    "等高線",
+    "peaks",
+    "islands",
+    "山",
+    "島"
+  ],
+  "output": "path-group"
+}
