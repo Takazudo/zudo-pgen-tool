@@ -1,0 +1,129 @@
+name: Release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Test, build and pack only
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  github:
+    needs: ci
+    if: >-
+      github.repository == 'Takazudo/zudo-pgen-tool' && github.ref == 'refs/heads/main'
+      && (github.event_name == 'push' || !inputs.dry_run)
+      && vars.RELEASE_ENABLED == 'true' && needs.ci.outputs.version != ''
+      && needs.ci.outputs.integrity != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release
+      - name: Create or verify the release for this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.ci.outputs.version }}
+          INTEGRITY: ${{ needs.ci.outputs.integrity }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          tag="v$VERSION"
+          file="takazudo-zudo-pgen-tool-$VERSION.tgz"
+          test "sha512-$(openssl dgst -sha512 -binary "$file" | openssl base64 -A)" = "$INTEGRITY"
+          refs=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" --jq '.[].ref')
+          if grep -Fxq "refs/tags/$tag" <<< "$refs"; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)" = "$GITHUB_SHA"
+          fi
+          releases=$(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq '.[].tag_name')
+          if ! grep -Fxq "$tag" <<< "$releases"; then
+            gh release create "$tag" "$file" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --generate-notes
+          fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)" = "$GITHUB_SHA"
+          test "$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease --jq '.isDraft or .isPrerelease')" = false
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$file" --dir verified
+          cmp "$file" "verified/$file"
+
+  npm:
+    needs: [ci, github]
+    if: vars.NPM_PUBLISH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      VERSION: ${{ needs.ci.outputs.version }}
+      INTEGRITY: ${{ needs.ci.outputs.integrity }}
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - id: registry
+        run: node scripts/release.mjs registry "$VERSION" "$INTEGRITY"
+      - name: Check release identity and bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/v$VERSION" --jq .sha)" = "$GITHUB_SHA"
+          file="takazudo-zudo-pgen-tool-$VERSION.tgz"
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --pattern "$file" --dir "$RUNNER_TEMP"
+          test "sha512-$(openssl dgst -sha512 -binary "$RUNNER_TEMP/$file" | openssl base64 -A)" = "$INTEGRITY"
+      - name: Publish the verified asset via trusted publishing
+        if: steps.registry.outputs.status == 'absent'
+        run: npm publish "$RUNNER_TEMP/takazudo-zudo-pgen-tool-$VERSION.tgz" --ignore-scripts --access public --provenance
+
+  verify:
+    needs: [ci, npm]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERSION: ${{ needs.ci.outputs.version }}
+      INTEGRITY: ${{ needs.ci.outputs.integrity }}
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - name: Wait for public metadata, then test a clean registry install
+        run: |
+          set -euo pipefail
+          for attempt in {1..20}; do
+            if node scripts/release.mjs registry "$VERSION" "$INTEGRITY" | grep -Fx 'status=verified'; then
+              dir=$(mktemp -d)
+              cp scripts/check-consumer.mjs "$dir"
+              cd "$dir"
+              echo '{"private":true,"type":"module"}' > package.json
+              npm install --ignore-scripts --no-audit --no-fund "@takazudo/zudo-pgen-tool@$VERSION"
+              node -e "require('node:assert/strict').equal(require('./package-lock.json').packages['node_modules/@takazudo/zudo-pgen-tool'].integrity, process.env.INTEGRITY)"
+              node check-consumer.mjs 120
+              exit 0
+            fi
+            sleep 20
+          done
+          exit 1

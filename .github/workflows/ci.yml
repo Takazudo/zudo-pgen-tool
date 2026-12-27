@@ -3,6 +3,12 @@ name: CI
 on:
   pull_request:
   workflow_dispatch:
+  workflow_call:
+    outputs:
+      version:
+        value: ${{ jobs.check.outputs.version }}
+      integrity:
+        value: ${{ jobs.check.outputs.integrity }}
 
 permissions:
   contents: read
@@ -16,9 +22,13 @@ jobs:
     name: CI passed
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      integrity: ${{ steps.pack.outputs.integrity }}
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
@@ -27,3 +37,24 @@ jobs:
           package-manager-cache: false
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+      - run: pnpm -C packages/lab test
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: viewer
+          path: packages/lab/dist/
+          if-no-files-found: error
+          overwrite: true
+      - id: plan
+        run: node scripts/release.mjs plan
+      - id: pack
+        if: steps.plan.outputs.version != ''
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: node scripts/pack-check.mjs --version "$VERSION" --out "$RUNNER_TEMP/release"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: steps.plan.outputs.version != ''
+        with:
+          name: release
+          path: ${{ runner.temp }}/release/*.tgz
+          if-no-files-found: error
+          overwrite: true

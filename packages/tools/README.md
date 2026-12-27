@@ -1,6 +1,6 @@
 # @takazudo/zudo-pgen-tool
 
-An ESM drawing collection using `@takazudo/zudo-pgen-paper`. The first development build provides the contract with an empty catalog. Tools are registered as their category modules land.
+An ESM collection of 120 drawing tools. The package includes the Tool SDK and depends on `@takazudo/zudo-pgen-paper` for geometry, randomness, clipping and drawing conversion.
 
 ```ts
 import { run, toDrawing } from '@takazudo/zudo-pgen-tool';

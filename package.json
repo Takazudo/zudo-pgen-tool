@@ -11,6 +11,7 @@
     "typecheck": "pnpm gen && tsc -p tsconfig.json --noEmit",
     "test": "pnpm build && node --test test/*.test.mjs",
     "pack:check": "node scripts/pack-check.mjs",
+    "benchmark": "node --expose-gc scripts/benchmark.mjs",
     "check": "pnpm test && pnpm check:gen && pnpm pack:check"
   },
   "devDependencies": {
