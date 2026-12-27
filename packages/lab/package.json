@@ -2,5 +2,10 @@
   "name": "@takazudo/zudo-pgen-tool-lab",
   "private": true,
   "type": "module",
+  "scripts": {
+    "build": "pnpm -w build && node build.mjs",
+    "fixtures": "pnpm -w build && node build.mjs --fixtures",
+    "test": "pnpm fixtures && node build.mjs && node --test test/*.test.mjs"
+  },
   "dependencies": { "@takazudo/zudo-pgen-tool": "workspace:*" }
 }
