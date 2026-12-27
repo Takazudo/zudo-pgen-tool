@@ -1,0 +1,29 @@
+{
+  "background": "#1e1637",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "half-turn",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 135,
+    "ink": [
+      "#faa5ce",
+      "#8b84ef",
+      "#fae9a3",
+      "#63d8d6"
+    ],
+    "gesture": [],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "n": 43,
+      "k": 3,
+      "gap": 12
+    }
+  }
+}

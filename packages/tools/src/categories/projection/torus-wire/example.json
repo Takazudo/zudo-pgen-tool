@@ -1,0 +1,29 @@
+{
+  "background": "#0c302d",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "torus-wire",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 131,
+    "ink": [
+      "#efefb3",
+      "#76d1a7",
+      "#ffbd52",
+      "#f2644d"
+    ],
+    "gesture": [],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "n": 54,
+      "k": 52,
+      "gap": 12
+    }
+  }
+}
