@@ -1,0 +1,28 @@
+{
+  "background": "#f4eedc",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "fault-map",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 60,
+    "ink": [
+      "#1a302e",
+      "#e54e27",
+      "#2354ad",
+      "#bb8e39"
+    ],
+    "gesture": [],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "n": 21,
+      "gap": 12
+    }
+  }
+}

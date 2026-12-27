@@ -1,0 +1,67 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "bent-borders",
+  "title": "Bent Borders",
+  "ja": "編み目の境界",
+  "description": "辺を中心に向かって引き、元の多角形と曲線の間に隙間を作る。",
+  "category": "Voronoi",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "区画",
+      "min": 12,
+      "max": 93,
+      "default": 46,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Cells"
+    },
+    {
+      "id": "bow",
+      "label": "たわみ",
+      "min": 1,
+      "max": 90,
+      "default": 48,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Bend"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Bend each edge toward the cell center, leaving a gap between the curve and the original border.",
+  "keywords": [
+    "Voronoi",
+    "ボロノイ",
+    "curve",
+    "border",
+    "bow",
+    "曲線",
+    "境界"
+  ],
+  "output": "path-group"
+}

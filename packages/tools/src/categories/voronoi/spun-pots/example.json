@@ -1,0 +1,29 @@
+{
+  "background": "#1e1637",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "spun-pots",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 59,
+    "ink": [
+      "#faa5ce",
+      "#8b84ef",
+      "#fae9a3",
+      "#63d8d6"
+    ],
+    "gesture": [],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "n": 22,
+      "laps": 9,
+      "gap": 12
+    }
+  }
+}
