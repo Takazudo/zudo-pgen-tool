@@ -1,0 +1,29 @@
+{
+  "background": "#e1f696",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "metronome",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 129,
+    "ink": [
+      "#111e29",
+      "#165f53",
+      "#7051bf",
+      "#d64b28"
+    ],
+    "gesture": [],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "freq": 301,
+      "n": 48,
+      "gap": 12
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "background": "#121d2b",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "honey-vault",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 51,
+    "ink": [
+      "#ffcd70",
+      "#fe6843",
+      "#48c4be",
+      "#fff5d5"
+    ],
+    "gesture": [],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "n": 39,
+      "folds": 5,
+      "gap": 12
+    }
+  }
+}

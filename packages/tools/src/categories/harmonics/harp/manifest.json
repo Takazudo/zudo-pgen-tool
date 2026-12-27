@@ -1,0 +1,64 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "harp",
+  "title": "Harp",
+  "ja": "弦のカーテン",
+  "description": "周波数の異なる上下の境界を弦でつなぎ、横方向に波打たせる。",
+  "category": "Harmonics",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "弦",
+      "min": 30,
+      "max": 420,
+      "default": 188,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Strings"
+    },
+    {
+      "id": "f",
+      "label": "うねり",
+      "min": 1,
+      "max": 9,
+      "default": 3,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Undulations"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Stretch strings between waves of different frequencies and bend them sideways.",
+  "keywords": [
+    "strings",
+    "waves",
+    "弦",
+    "うねり"
+  ],
+  "output": "path-group"
+}

@@ -1,0 +1,34 @@
+{
+  "background": "#1e1637",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "mod-table",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 121,
+    "ink": [
+      "#faa5ce",
+      "#8b84ef",
+      "#fae9a3",
+      "#63d8d6"
+    ],
+    "gesture": [
+      [
+        600,
+        400
+      ]
+    ],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "n": 299,
+      "k": 4,
+      "gap": 12
+    }
+  }
+}

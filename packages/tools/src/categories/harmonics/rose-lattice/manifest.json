@@ -1,0 +1,56 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "rose-lattice",
+  "title": "Rose Lattice",
+  "ja": "薔薇の格子",
+  "description": "極座標の花を内外に並べ、花弁の間に小さな格子を残す。",
+  "category": "Harmonics",
+  "gesture": "point",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "k",
+      "label": "山",
+      "min": 3,
+      "max": 19,
+      "default": 7,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Peaks"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Pick a center for nested polar roses that leave a fine lattice between their petals.",
+  "keywords": [
+    "polar",
+    "rose",
+    "lattice",
+    "極座標",
+    "薔薇",
+    "格子"
+  ],
+  "output": "path-group"
+}

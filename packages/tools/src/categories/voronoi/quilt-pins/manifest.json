@@ -1,0 +1,57 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "quilt-pins",
+  "title": "Quilt Pins",
+  "ja": "縫い留める",
+  "description": "多角形の辺の中点をつないで角の内側に縫い目を残す。",
+  "category": "Voronoi",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "布片",
+      "min": 15,
+      "max": 105,
+      "default": 68,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Patches"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Join the edge midpoints of each polygon and pin the stitches just inside the corners.",
+  "keywords": [
+    "Voronoi",
+    "ボロノイ",
+    "quilt",
+    "stitching",
+    "midpoint",
+    "縫い目",
+    "中点"
+  ],
+  "output": "path-group"
+}

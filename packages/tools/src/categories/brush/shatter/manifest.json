@@ -1,0 +1,85 @@
+{
+  "api": 1,
+  "id": "shatter",
+  "version": "0.1.0",
+  "title": "Shatter",
+  "ja": "破片を飛ばす",
+  "description": "線を小さな三角片に分け、起点からの距離に応じて粒を吹き散らす。",
+  "category": "Brush",
+  "gesture": "drag",
+  "inputs": [
+    {
+      "id": "source",
+      "label": "砕くパス",
+      "geometry": "paths",
+      "select": "pair",
+      "min": 1,
+      "max": 6,
+      "labelEn": "Paths to shatter"
+    },
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "count",
+      "label": "破片の数",
+      "type": "number",
+      "min": 40,
+      "max": 720,
+      "step": 1,
+      "default": 435,
+      "labelEn": "Shards"
+    },
+    {
+      "id": "size",
+      "label": "破片サイズ",
+      "type": "number",
+      "min": 3,
+      "max": 40,
+      "step": 1,
+      "default": 19,
+      "labelEn": "Shard size"
+    },
+    {
+      "id": "spread",
+      "label": "広がり",
+      "type": "number",
+      "min": 0,
+      "max": 200,
+      "step": 1,
+      "default": 94,
+      "labelEn": "Spread"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 14,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Break selected paths into triangular shards and fling them in the drag direction. Shards near the start travel farther.",
+  "keywords": [
+    "triangle",
+    "fragments",
+    "scatter",
+    "三角形",
+    "破片",
+    "飛散"
+  ],
+  "output": "path-group"
+}

@@ -1,0 +1,37 @@
+{
+  "background": "#e1d5ff",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "twin-focus",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 128,
+    "ink": [
+      "#463384",
+      "#13162b",
+      "#ef441b",
+      "#636bd4"
+    ],
+    "gesture": [
+      [
+        370,
+        346
+      ],
+      [
+        855,
+        478
+      ]
+    ],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "k": 14,
+      "gap": 12
+    }
+  }
+}
