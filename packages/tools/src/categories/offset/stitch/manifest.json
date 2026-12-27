@@ -1,0 +1,80 @@
+{
+  "api": 1,
+  "version": "0.1.0",
+  "id": "stitch",
+  "title": "Stitch",
+  "ja": "縫い合わせる",
+  "description": "選んだパスを等間隔に縫う。1枚なら同じ輪郭の両側を使う。",
+  "category": "Offset",
+  "gesture": "drag",
+  "inputs": [
+    {
+      "id": "source",
+      "label": "縫うパス",
+      "geometry": "paths",
+      "select": "pair",
+      "min": 1,
+      "max": 6,
+      "labelEn": "Paths to stitch"
+    },
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "threads",
+      "label": "糸の本数",
+      "type": "number",
+      "min": 8,
+      "max": 160,
+      "step": 1,
+      "default": 74,
+      "labelEn": "Threads"
+    },
+    {
+      "id": "phase",
+      "label": "ずれ",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 22,
+      "labelEn": "Phase shift"
+    },
+    {
+      "id": "reverse",
+      "label": "逆向きに結ぶ",
+      "type": "boolean",
+      "default": false,
+      "labelEn": "Reverse stitches"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 14,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Space stitches evenly between paths or across two halves of one contour. Drag to adjust the sag.",
+  "keywords": [
+    "stitches",
+    "thread",
+    "縫い目",
+    "糸"
+  ],
+  "output": "path-group"
+}

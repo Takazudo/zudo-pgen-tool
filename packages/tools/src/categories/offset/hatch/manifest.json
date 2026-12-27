@@ -1,0 +1,80 @@
+{
+  "api": 1,
+  "version": "0.1.0",
+  "id": "hatch",
+  "title": "Hatch",
+  "ja": "輪郭の中を刻む",
+  "description": "閉じたパスと平行線の交点を組にし、内側だけを塗る。",
+  "category": "Offset",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "source",
+      "label": "閉じたパス",
+      "geometry": "closed",
+      "select": "pair",
+      "min": 1,
+      "max": 6,
+      "labelEn": "Closed paths"
+    },
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "angle",
+      "label": "傾き",
+      "type": "number",
+      "min": -90,
+      "max": 90,
+      "step": 1,
+      "default": 32,
+      "labelEn": "Angle"
+    },
+    {
+      "id": "step",
+      "label": "間隔",
+      "type": "number",
+      "min": 5,
+      "max": 34,
+      "step": 1,
+      "default": 11,
+      "labelEn": "Spacing"
+    },
+    {
+      "id": "cross",
+      "label": "交差させる",
+      "type": "boolean",
+      "default": true,
+      "labelEn": "Crosshatch"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 14,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Pair the intersections of parallel lines with each closed path to shade its interior.",
+  "keywords": [
+    "hatching",
+    "crosshatch",
+    "斜線",
+    "塗り"
+  ],
+  "output": "path-group"
+}

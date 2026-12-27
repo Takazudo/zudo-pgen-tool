@@ -1,0 +1,63 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "brush-echo",
+  "title": "Brush Echo",
+  "ja": "版のかすれ",
+  "description": "複数の平行線を長さの異なる線分に刻み、刷りムラを残す。",
+  "category": "Offset",
+  "gesture": "stroke",
+  "inputs": [
+    {
+      "id": "source",
+      "label": "参照する線",
+      "geometry": "paths",
+      "select": "none",
+      "min": 0,
+      "max": 1,
+      "labelEn": "Reference path"
+    },
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "rows",
+      "label": "列",
+      "min": 8,
+      "max": 45,
+      "default": 29,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Rows"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Break parallel strokes into uneven lengths to mimic patchy printing.",
+  "keywords": [
+    "dry brush",
+    "print",
+    "刷りムラ",
+    "かすれ"
+  ],
+  "output": "path-group"
+}
