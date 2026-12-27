@@ -1,0 +1,63 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "reed-organ",
+  "title": "Reed Organ",
+  "ja": "葦の列",
+  "description": "二つの平行な輪郭の間に、長さの異なる細い茎を渡す。",
+  "category": "Offset",
+  "gesture": "stroke",
+  "inputs": [
+    {
+      "id": "source",
+      "label": "参照する線",
+      "geometry": "paths",
+      "select": "none",
+      "min": 0,
+      "max": 1,
+      "labelEn": "Reference path"
+    },
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "本数",
+      "min": 20,
+      "max": 160,
+      "default": 97,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Stems"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Stretch thin stems of varying lengths between two parallel contours.",
+  "keywords": [
+    "stems",
+    "reeds",
+    "茎",
+    "葦"
+  ],
+  "output": "path-group"
+}
