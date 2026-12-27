@@ -1,0 +1,65 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "metronome",
+  "title": "Metronome",
+  "ja": "振り子の残像",
+  "description": "減衰する二振動を足し合わせて、長い一本の筆跡を時間ごとに着色する。",
+  "category": "Harmonics",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "freq",
+      "label": "周波数 × 100",
+      "min": 190,
+      "max": 410,
+      "default": 301,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Frequency × 100"
+    },
+    {
+      "id": "n",
+      "label": "余韻",
+      "min": 10,
+      "max": 65,
+      "default": 48,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Trail length"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Combine two damped oscillations and change the color of the trailing stroke over time.",
+  "keywords": [
+    "pendulum",
+    "decay",
+    "oscillation",
+    "振り子",
+    "減衰"
+  ],
+  "output": "path-group"
+}

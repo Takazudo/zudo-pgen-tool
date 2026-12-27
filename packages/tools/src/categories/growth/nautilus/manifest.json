@@ -1,0 +1,66 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "nautilus",
+  "title": "Nautilus",
+  "ja": "巻貝",
+  "description": "半径を指数的に増やしながら、ひと巻き前との間に隔壁を作る。",
+  "category": "Growth",
+  "gesture": "point",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "growth",
+      "label": "成長率",
+      "min": 6,
+      "max": 24,
+      "default": 16,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Growth rate"
+    },
+    {
+      "id": "n",
+      "label": "隔壁",
+      "min": 8,
+      "max": 54,
+      "default": 26,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Chambers per turn"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Grow an exponential spiral and trace chamber walls between consecutive turns.",
+  "keywords": [
+    "shell",
+    "spiral",
+    "chambers",
+    "貝",
+    "螺旋",
+    "隔壁"
+  ],
+  "output": "path-group"
+}

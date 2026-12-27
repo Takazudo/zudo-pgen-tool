@@ -1,0 +1,64 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "crossfade",
+  "title": "Crossfade",
+  "ja": "交差波",
+  "description": "上下二つの波形を徐々に混合して、線の詰まる谷を生む。",
+  "category": "Harmonics",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "補間",
+      "min": 18,
+      "max": 110,
+      "default": 69,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Interpolated lines"
+    },
+    {
+      "id": "a",
+      "label": "周期",
+      "min": 1,
+      "max": 12,
+      "default": 5,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Cycles"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Blend two waveforms from top to bottom to form valleys of closely spaced lines.",
+  "keywords": [
+    "waves",
+    "interpolation",
+    "波形",
+    "補間"
+  ],
+  "output": "path-group"
+}

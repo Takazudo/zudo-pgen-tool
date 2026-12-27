@@ -1,0 +1,56 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "cubic-garden",
+  "title": "Cubic Garden",
+  "ja": "角の丸い庭",
+  "description": "四乗距離と格子の揺れを使い、角のある輪郭を繰り返す。",
+  "category": "Contours",
+  "gesture": "point",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "k",
+      "label": "揺れ",
+      "min": 2,
+      "max": 90,
+      "default": 39,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Ripple amplitude"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Place the center of a family of rounded squares. A rippling grid distorts their fourth-power contours.",
+  "keywords": [
+    "contours",
+    "等高線",
+    "superellipse",
+    "grid",
+    "角丸",
+    "格子"
+  ],
+  "output": "path-group"
+}

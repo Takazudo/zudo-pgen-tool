@@ -1,0 +1,56 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "twin-focus",
+  "title": "Twin Focus",
+  "ja": "二焦点",
+  "description": "二点を中心とする同心円同士が干渉する縞を、半径の差で制御する。",
+  "category": "Harmonics",
+  "gesture": "drag",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "k",
+      "label": "間隔",
+      "min": 8,
+      "max": 33,
+      "default": 14,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Spacing"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Drag between two centers to draw concentric circles with slightly different spacing, creating interference bands.",
+  "keywords": [
+    "circles",
+    "interference",
+    "moiré",
+    "同心円",
+    "干渉",
+    "縞"
+  ],
+  "output": "path-group"
+}

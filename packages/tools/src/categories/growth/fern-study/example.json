@@ -1,0 +1,37 @@
+{
+  "background": "#121d2b",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "fern-study",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 113,
+    "ink": [
+      "#ffcd70",
+      "#fe6843",
+      "#48c4be",
+      "#fff5d5"
+    ],
+    "gesture": [
+      [
+        370,
+        346
+      ],
+      [
+        855,
+        478
+      ]
+    ],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "n": 33,
+      "gap": 12
+    }
+  }
+}

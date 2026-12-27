@@ -1,0 +1,58 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "turbine",
+  "title": "Turbine",
+  "ja": "タービン",
+  "description": "流体の速度場を回転翼の形に変え、扇状の開口を刻む。",
+  "category": "Fluid",
+  "gesture": "point",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "翼",
+      "min": 6,
+      "max": 28,
+      "default": 15,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Blades"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Turn a swirling velocity field into rotor blades separated by fan-shaped openings.",
+  "keywords": [
+    "fluid",
+    "流体",
+    "rotor",
+    "blade",
+    "vortex",
+    "回転",
+    "翼",
+    "渦"
+  ],
+  "output": "path-group"
+}

@@ -1,0 +1,57 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "fault-map",
+  "title": "Fault Map",
+  "ja": "断層",
+  "description": "点を二つの波打つ列に置き、境界の向きに沿って地層をずらす。",
+  "category": "Voronoi",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "断層",
+      "min": 8,
+      "max": 44,
+      "default": 21,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Faults"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Arrange sites in undulating rows and shift the strata along the resulting boundaries.",
+  "keywords": [
+    "Voronoi",
+    "ボロノイ",
+    "strata",
+    "fault",
+    "wave",
+    "地層",
+    "断層"
+  ],
+  "output": "path-group"
+}

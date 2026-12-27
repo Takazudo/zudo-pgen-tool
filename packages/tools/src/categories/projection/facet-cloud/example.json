@@ -1,0 +1,29 @@
+{
+  "background": "#f4eedc",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "facet-cloud",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 140,
+    "ink": [
+      "#1a302e",
+      "#e54e27",
+      "#2354ad",
+      "#bb8e39"
+    ],
+    "gesture": [],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "n": 203,
+      "tilt": 56,
+      "gap": 12
+    }
+  }
+}

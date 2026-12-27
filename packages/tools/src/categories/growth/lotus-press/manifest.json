@@ -1,0 +1,57 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "lotus-press",
+  "title": "Lotus Press",
+  "ja": "花びらの重版",
+  "description": "回転をずらした尖った花弁を外周から刷り、中央へ折り畳む。",
+  "category": "Growth",
+  "gesture": "point",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "花弁",
+      "min": 5,
+      "max": 26,
+      "default": 12,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Petals"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Print staggered rings of pointed petals from the outside in, folding them toward the center.",
+  "keywords": [
+    "lotus",
+    "flower",
+    "petals",
+    "layers",
+    "蓮",
+    "花弁",
+    "重ね刷り"
+  ],
+  "output": "path-group"
+}

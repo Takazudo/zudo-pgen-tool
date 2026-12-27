@@ -1,0 +1,38 @@
+{
+  "background": "#f4eedc",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "salt-current",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 61,
+    "ink": [
+      "#1a302e",
+      "#e54e27",
+      "#2354ad",
+      "#bb8e39"
+    ],
+    "gesture": [
+      [
+        370,
+        346
+      ],
+      [
+        855,
+        478
+      ]
+    ],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "n": 112,
+      "age": 12,
+      "gap": 12
+    }
+  }
+}
