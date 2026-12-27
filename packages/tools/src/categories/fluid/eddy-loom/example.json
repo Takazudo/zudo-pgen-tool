@@ -1,0 +1,28 @@
+{
+  "background": "#e1d5ff",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "eddy-loom",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 66,
+    "ink": [
+      "#463384",
+      "#13162b",
+      "#ef441b",
+      "#636bd4"
+    ],
+    "gesture": [],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "age": 19,
+      "gap": 12
+    }
+  }
+}

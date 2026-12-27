@@ -1,0 +1,67 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "spun-pots",
+  "title": "Spun Pots",
+  "ja": "回る器",
+  "description": "輪郭の点列を中心へ巻き取り、区画の中で一本の渦を作る。",
+  "category": "Voronoi",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "器",
+      "min": 5,
+      "max": 65,
+      "default": 22,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Pots"
+    },
+    {
+      "id": "laps",
+      "label": "周回",
+      "min": 3,
+      "max": 16,
+      "default": 9,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Turns"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Wind a single spiral from each cell boundary toward its center.",
+  "keywords": [
+    "Voronoi",
+    "ボロノイ",
+    "spiral",
+    "winding",
+    "pottery",
+    "渦",
+    "輪郭"
+  ],
+  "output": "path-group"
+}

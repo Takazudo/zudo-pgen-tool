@@ -1,0 +1,57 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "button-field",
+  "title": "Button Field",
+  "ja": "小さな惑星",
+  "description": "核から最も近い辺までの距離を測り、三日月の入った円を描く。",
+  "category": "Voronoi",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "核",
+      "min": 15,
+      "max": 145,
+      "default": 74,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Sites"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Fit a circle to the nearest sampled edge and offset a smaller disk inside it to form a crescent.",
+  "keywords": [
+    "Voronoi",
+    "ボロノイ",
+    "circle",
+    "crescent",
+    "planet",
+    "円",
+    "三日月"
+  ],
+  "output": "path-group"
+}
