@@ -1,0 +1,33 @@
+{
+  "background": "#f6f6f2",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "rose-lattice",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 127,
+    "ink": [
+      "#14151b",
+      "#34373a",
+      "#14151b",
+      "#34373a"
+    ],
+    "gesture": [
+      [
+        600,
+        400
+      ]
+    ],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "k": 7,
+      "gap": 12
+    }
+  }
+}
