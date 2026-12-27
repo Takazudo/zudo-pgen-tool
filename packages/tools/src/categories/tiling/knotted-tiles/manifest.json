@@ -1,0 +1,57 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "knotted-tiles",
+  "title": "Knotted Tiles",
+  "ja": "結び目のタイル",
+  "description": "格子の中心にリサージュ曲線を折り込み、行ごとに結び方を変える。",
+  "category": "Tiling",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "列",
+      "min": 3,
+      "max": 10,
+      "default": 6,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Columns"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance from boxes"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Fold a Lissajous curve into each tile, varying its knot across rows and columns.",
+  "keywords": [
+    "tiling",
+    "タイル",
+    "knot",
+    "lissajous",
+    "wave",
+    "結び目",
+    "リサージュ"
+  ],
+  "output": "path-group"
+}

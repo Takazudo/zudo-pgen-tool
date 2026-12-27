@@ -1,0 +1,57 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "op-blocks",
+  "title": "Op Blocks",
+  "ja": "立体積み木",
+  "description": "三方向の菱形を組み、一定確率で一面を抜いた積み木にする。",
+  "category": "Tiling",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "r",
+      "label": "一辺",
+      "min": 34,
+      "max": 115,
+      "default": 65,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Side length"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance from boxes"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Build cubes from three rhombuses and randomly leave some faces as open outlines.",
+  "keywords": [
+    "tiling",
+    "タイル",
+    "cube",
+    "rhombus",
+    "isometric",
+    "菱形",
+    "積み木"
+  ],
+  "output": "path-group"
+}
