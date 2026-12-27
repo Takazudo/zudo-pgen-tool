@@ -1,0 +1,33 @@
+{
+  "background": "#121212",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "iris-gate",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 53,
+    "ink": [
+      "#f9efe3",
+      "#999999",
+      "#ff5918",
+      "#f7ce72"
+    ],
+    "gesture": [
+      [
+        600,
+        400
+      ]
+    ],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "n": 22,
+      "gap": 12
+    }
+  }
+}

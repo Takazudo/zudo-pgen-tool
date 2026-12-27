@@ -1,0 +1,53 @@
+{
+  "api": 1,
+  "id": "kaleido",
+  "version": "0.1.0",
+  "title": "Kaleido",
+  "ja": "線を回転複写",
+  "description": "ひと筆を画面の中心で回す。鏡像と組み合わせて花弁のような対称形を描く。",
+  "category": "Brush",
+  "gesture": "stroke",
+  "inputs": [],
+  "params": [
+    {
+      "id": "copies",
+      "label": "回転数",
+      "type": "number",
+      "min": 3,
+      "max": 32,
+      "step": 1,
+      "default": 13,
+      "labelEn": "Copies"
+    },
+    {
+      "id": "width",
+      "label": "線幅",
+      "type": "number",
+      "min": 1,
+      "max": 13,
+      "step": 1,
+      "default": 3,
+      "labelEn": "Line width"
+    },
+    {
+      "id": "mirror",
+      "label": "鏡像を加える",
+      "type": "boolean",
+      "default": true,
+      "labelEn": "Add mirror image"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Rotate a stroke around the center of the frame. Add its mirror image to form symmetrical petals.",
+  "keywords": [
+    "rotation",
+    "mirror",
+    "symmetry",
+    "回転",
+    "鏡像",
+    "対称"
+  ],
+  "output": "path-group"
+}

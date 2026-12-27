@@ -1,0 +1,76 @@
+{
+  "api": 1,
+  "id": "braid",
+  "version": "0.1.0",
+  "title": "Braid",
+  "ja": "帯を編む",
+  "description": "手で引いた軌跡の法線に沿って帯を三つ編みにする。交点で奥側の帯が途切れる。",
+  "category": "Brush",
+  "gesture": "stroke",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "width",
+      "label": "編み幅",
+      "type": "number",
+      "min": 12,
+      "max": 127,
+      "step": 1,
+      "default": 61,
+      "labelEn": "Braid width"
+    },
+    {
+      "id": "turns",
+      "label": "編む回数",
+      "type": "number",
+      "min": 1,
+      "max": 14,
+      "step": 1,
+      "default": 5,
+      "labelEn": "Turns"
+    },
+    {
+      "id": "threads",
+      "label": "帯の線数",
+      "type": "number",
+      "min": 1,
+      "max": 9,
+      "step": 1,
+      "default": 5,
+      "labelEn": "Threads per band"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 14,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Weave three bands across a stroke, leaving a gap in the lower band at each crossing.",
+  "keywords": [
+    "weave",
+    "crossing",
+    "ribbon",
+    "三つ編み",
+    "交差",
+    "帯"
+  ],
+  "output": "path-group"
+}

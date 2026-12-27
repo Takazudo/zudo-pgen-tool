@@ -1,0 +1,37 @@
+{
+  "background": "#121212",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "magnetic-sand",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 70,
+    "ink": [
+      "#f9efe3",
+      "#999999",
+      "#ff5918",
+      "#f7ce72"
+    ],
+    "gesture": [
+      [
+        370,
+        346
+      ],
+      [
+        855,
+        478
+      ]
+    ],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "n": 1050,
+      "gap": 12
+    }
+  }
+}
