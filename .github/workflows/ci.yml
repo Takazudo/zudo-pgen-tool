@@ -9,6 +9,8 @@ on:
         value: ${{ jobs.check.outputs.version }}
       integrity:
         value: ${{ jobs.check.outputs.integrity }}
+      receipt:
+        value: ${{ jobs.check.outputs.receipt }}
 
 permissions:
   contents: read
@@ -25,6 +27,7 @@ jobs:
     outputs:
       version: ${{ steps.plan.outputs.version }}
       integrity: ${{ steps.pack.outputs.integrity }}
+      receipt: ${{ steps.receipt.outputs.receipt }}
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
         with:
@@ -38,12 +41,12 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm -C packages/lab test
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - id: viewer
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: viewer
+          name: viewer-${{ github.run_id }}-${{ github.run_attempt }}
           path: packages/lab/dist/
           if-no-files-found: error
-          overwrite: true
       - id: plan
         run: node scripts/release.mjs plan
       - id: pack
@@ -51,10 +54,20 @@ jobs:
         env:
           VERSION: ${{ steps.plan.outputs.version }}
         run: node scripts/pack-check.mjs --version "$VERSION" --out "$RUNNER_TEMP/release"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - id: release
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: steps.plan.outputs.version != ''
         with:
-          name: release
+          name: release-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/release/*.tgz
           if-no-files-found: error
-          overwrite: true
+      - id: receipt
+        if: steps.plan.outputs.version != ''
+        env:
+          VERSION: ${{ steps.plan.outputs.version }}
+          INTEGRITY: ${{ steps.pack.outputs.integrity }}
+          ARTIFACT_ID: ${{ steps.release.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ steps.release.outputs.artifact-digest }}
+          VIEWER_ID: ${{ steps.viewer.outputs.artifact-id }}
+          VIEWER_DIGEST: ${{ steps.viewer.outputs.artifact-digest }}
+        run: node scripts/release.mjs receipt

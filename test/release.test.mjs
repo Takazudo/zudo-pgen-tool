@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { nextVersion, plan, registryStatus } from '../scripts/release.mjs';
+import { attestationURL, nextVersion, plan, registryStatus } from '../scripts/release.mjs';
 
 test('initial and conventional releases follow the SDK and collection history', () => {
   assert.equal(nextVersion(undefined, ['feat: start']), '0.1.0');
@@ -48,6 +48,11 @@ test('registry checks reject a missing registration, stale latest, changed bytes
   assert.throws(status, /latest/);
   data['dist-tags'].latest = '0.2.0';
   assert.throws(status, /provenance/);
-  dist.attestations = { provenance: { predicateType: 'https://slsa.dev/provenance/v1' } };
-  assert.equal(status(), 'verified');
+  dist.attestations = { provenance: { predicateType: 'arbitrary' } };
+  assert.throws(status, /provenance/);
+  dist.attestations.provenance.predicateType = 'https://slsa.dev/provenance/v1';
+  dist.attestations.url = attestationURL('0.1.0');
+  assert.throws(status);
+  dist.attestations.url = attestationURL('0.2.0');
+  assert.equal(status(), 'present');
 });
