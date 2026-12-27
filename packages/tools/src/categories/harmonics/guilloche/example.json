@@ -1,0 +1,36 @@
+{
+  "background": "#101822",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "guilloche",
+    "version": "0.1.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 37,
+    "ink": [
+      "#1e43d4",
+      "#fd552f",
+      "#239b78",
+      "#141e32"
+    ],
+    "gesture": [
+      [
+        600,
+        400
+      ],
+      [
+        925,
+        255
+      ]
+    ],
+    "refs": {},
+    "params": {
+      "lobes": 11,
+      "bands": 16,
+      "style": "内転"
+    }
+  }
+}

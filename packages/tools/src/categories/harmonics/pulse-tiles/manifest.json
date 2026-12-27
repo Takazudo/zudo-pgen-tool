@@ -1,0 +1,66 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "pulse-tiles",
+  "title": "Pulse Tiles",
+  "ja": "波の標本室",
+  "description": "正弦と余弦を交差させて、格子ごとの円弧の向きと開き具合を決める。",
+  "category": "Harmonics",
+  "gesture": "point",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "列",
+      "min": 9,
+      "max": 36,
+      "default": 23,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Columns"
+    },
+    {
+      "id": "f",
+      "label": "波長",
+      "min": 20,
+      "max": 145,
+      "default": 63,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Wavelength"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Pick a wave center to control the direction and sweep of an arc in each grid cell.",
+  "keywords": [
+    "arc",
+    "grid",
+    "wave",
+    "円弧",
+    "格子",
+    "波"
+  ],
+  "output": "path-group"
+}
