@@ -1,0 +1,28 @@
+{
+  "background": "#183cce",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "op-blocks",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 102,
+    "ink": [
+      "#ffffeb",
+      "#bddafe",
+      "#ff8351",
+      "#f4d73e"
+    ],
+    "gesture": [],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "r": 65,
+      "gap": 12
+    }
+  }
+}
