@@ -1,0 +1,66 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "origami-grid",
+  "title": "Origami Grid",
+  "ja": "鞍の面",
+  "description": "平面の対角を反対向きに折り上げ、二方向の直線を交差させる。",
+  "category": "Projection",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "格子",
+      "min": 12,
+      "max": 81,
+      "default": 42,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Grid lines per direction"
+    },
+    {
+      "id": "k",
+      "label": "反り",
+      "min": 30,
+      "max": 370,
+      "default": 203,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Bend"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Bend opposite diagonals of a sheet in different directions to form a saddle of crossing straight lines.",
+  "keywords": [
+    "saddle",
+    "grid",
+    "fold",
+    "鞍",
+    "格子",
+    "折り目"
+  ],
+  "output": "path-group"
+}

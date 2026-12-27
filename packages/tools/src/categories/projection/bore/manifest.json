@@ -1,0 +1,66 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "bore",
+  "title": "Bore",
+  "ja": "覗き穴",
+  "description": "奥行きごとに矩形をずらし、指定した点に向かうトンネルを作る。",
+  "category": "Projection",
+  "gesture": "point",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "奥行き",
+      "min": 12,
+      "max": 135,
+      "default": 54,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Depth"
+    },
+    {
+      "id": "twist",
+      "label": "回転",
+      "min": 0,
+      "max": 180,
+      "default": 67,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Rotation (°)"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Choose a vanishing point for a tunnel of offset rectangles that shrink and turn with depth.",
+  "keywords": [
+    "tunnel",
+    "perspective",
+    "rectangles",
+    "トンネル",
+    "遠近法",
+    "矩形"
+  ],
+  "output": "path-group"
+}
