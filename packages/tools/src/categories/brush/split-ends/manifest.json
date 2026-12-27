@@ -1,0 +1,65 @@
+{
+  "api": 1,
+  "id": "split-ends",
+  "version": "0.2.0",
+  "title": "Split Ends",
+  "ja": "穂先",
+  "description": "筆圧を中央で強め、一本ごとに長さの異なる毛先をばらけさせる。",
+  "category": "Brush",
+  "gesture": "stroke",
+  "inputs": [
+    {
+      "id": "source",
+      "label": "参照する線",
+      "geometry": "paths",
+      "select": "none",
+      "min": 0,
+      "max": 1,
+      "labelEn": "Source path"
+    },
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "毛",
+      "min": 12,
+      "max": 160,
+      "default": 90,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Bristles"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Increase brush pressure through the middle of a stroke, letting individual bristles end at different lengths.",
+  "keywords": [
+    "bristles",
+    "pressure",
+    "taper",
+    "毛先",
+    "筆圧",
+    "筆"
+  ],
+  "output": "path-group"
+}

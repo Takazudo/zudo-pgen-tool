@@ -1,0 +1,75 @@
+{
+  "api": 1,
+  "id": "ruler",
+  "version": "0.2.0",
+  "title": "Ruler",
+  "ja": "曲がる物差し",
+  "description": "曲線を等距離に刻み、五目盛りごとに印を伸ばして点を付ける。",
+  "category": "Brush",
+  "gesture": "stroke",
+  "inputs": [
+    {
+      "id": "source",
+      "label": "参照する線",
+      "geometry": "paths",
+      "select": "none",
+      "min": 0,
+      "max": 1,
+      "labelEn": "Source path"
+    },
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "目盛り × 10",
+      "min": 3,
+      "max": 42,
+      "default": 15,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Ticks × 10"
+    },
+    {
+      "id": "r",
+      "label": "幅",
+      "min": 15,
+      "max": 180,
+      "default": 112,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Width"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Space ticks evenly along a curve. Lengthen every fifth tick and mark every tenth with a dot.",
+  "keywords": [
+    "ticks",
+    "measure",
+    "scale",
+    "目盛り",
+    "計測",
+    "物差し"
+  ],
+  "output": "path-group"
+}
