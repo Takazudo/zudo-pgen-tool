@@ -11,11 +11,13 @@ registerHooks({
 });
 const pkg = '@takazudo/zudo-pgen-tool';
 const { catalog } = await import(pkg + '/catalog');
+if (process.argv[2]) assert.equal(catalog.length, Number(process.argv[2]));
 assert.ok([...files].every(url => /\/generated\/(catalog|manifests\/[^/]+)\.js$/.test(url)));
 const { loadTool } = await import(pkg + '/loaders');
 const { run, toDrawing, validateManifest } = await import(pkg);
 const algorithms = () => [...files].filter(file => file.includes('/categories/') && file.endsWith('/run.js'));
 assert.deepEqual(algorithms(), []);
+assert.ok([...files].some(url => url.includes('/@takazudo/zudo-pgen-paper/dist/')));
 await assert.rejects(loadTool('constructor'), /Unknown tool/);
 await assert.rejects(loadTool('__proto__'), /Unknown tool/);
 for (const [i, manifest] of catalog.entries()) {

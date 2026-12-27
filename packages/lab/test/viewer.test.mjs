@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
 import { resolve, run, suggestRefs } from '@takazudo/zudo-pgen-tool';
 import { catalog, loadTool } from '../fixture-dist/catalog.js';
 import { loadTool as loadProduct } from '@takazudo/zudo-pgen-tool/loaders';
@@ -56,6 +58,13 @@ test('links restore only valid versioned settings and distinct references', asyn
     { refs: { from: ['oval-a'], to: ['oval-a'], avoid: [] } }]) {
     assert.throws(() => replay(tool.manifest, example, JSON.stringify({ ...JSON.parse(encoded), ...invalid })));
   }
+});
+
+test('viewer ships the original Tool, Paper and zudo-patterns notices separately', () => {
+  const paper = createRequire(import.meta.resolve('@takazudo/zudo-pgen-tool')).resolve('@takazudo/zudo-pgen-paper');
+  assert.deepEqual(readFileSync('dist/LICENSE.txt'), readFileSync('../../LICENSE'));
+  assert.deepEqual(readFileSync('dist/paper/LICENSE.txt'), readFileSync(join(dirname(paper), '../LICENSE')));
+  assert.deepEqual(readFileSync('dist/zudo-patterns-LICENSE.txt'), readFileSync('web/zudo-patterns-LICENSE.txt'));
 });
 
 test('product build excludes synthetic tools and exposes current examples and source', async () => {
