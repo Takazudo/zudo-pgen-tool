@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>zudo-pgen-tool</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {"imports":{
+      "@takazudo/zudo-pgen-tool":"./collection/sdk/src/index.js",
+      "@takazudo/zudo-pgen-paper":"./paper/index.js"
+    }}
+  </script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <button id="menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+    <a class="brand" href="#/"><span aria-hidden="true">{t}</span> zudo-pgen-tool</a>
+    <small id="fixture" hidden></small>
+    <div class="actions">
+      <button id="locale"></button>
+      <div id="themes" role="group"></div>
+    </div>
+  </header>
+  <div class="shell">
+    <aside id="sidebar"></aside>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <dialog id="drawer"></dialog>
+</body>
+</html>
