@@ -142,3 +142,36 @@ test('Arc Switch enforces its computation budget even when every arc is excluded
   // Four units per tile. Row 380 crosses the original budget.
   assert.throws(() => run(tool, layers, { ...call, frame: [72, 1516], params, refs }), { code: 'LIMIT' });
 });
+
+// The SDK admits values within 1e-6 of a step. The original tools use the
+// unrounded value for spacing but visit only complete columns. Each digest
+// covers the five ordered result hashes from the original tools.
+const nearStep = {
+  'arc-switch': '6008a06e17afe36d50ca2f6551ab41e6df992689c4709a5dac24df767d04a2b7',
+  'diagonal-press': '4594e6f29ea7a209995a0748c9a8a00afb0b976260af9c6c09b95322100c11b3',
+  'hourglass': 'da1721e9957fa0127cf524d25f3bdb9c928f50dd351bc4321f027657ee647994',
+  'knotted-tiles': '6bda1ee4a414ef22247f9159fc64489cdbcbeb186c7c707fff449d078a5c5a85',
+  'phase-clock': '6b3177b8e8856ba042e99ebfd178e9019eff38789ad313a52f547f5c7d6c7afe',
+  'stairs': 'bf30a3e5ac0b71eb443dc633007613709cb22d478cb83d8d4b90cd7036d48ad5',
+};
+
+for (const [id, expectedHash] of Object.entries(nearStep)) {
+  test(id + ' preserves spacing and truncates near-step column counts', async () => {
+    const tool = await loadTool(id);
+    const { call, layers } = await tool.loadExample();
+    const hashes = [-1e-14, -5e-7, 0, 1e-14, 5e-7].map(delta => {
+      const params = { ...call.params, n: call.params.n + delta };
+      return digest(run(tool, layers, { ...call, params }));
+    });
+    assert.equal(digest(hashes), expectedHash);
+  });
+}
+
+test('Arc Switch charges only visited columns against the computation budget', async () => {
+  const tool = await loadTool('arc-switch');
+  const { call } = await tool.loadExample();
+  const layers = [{ ...box, box: [0, 0, 72, 1520] }];
+  const params = { ...call.params, n: 17.9999995 };
+  const result = run(tool, layers, { ...call, frame: [72, 1520], params, refs });
+  assert.deepEqual(result.paths, []);
+});

@@ -9,7 +9,7 @@ export const run: Run = ({ w, h, params, random }, draw) => {
   const rows = Math.floor(h / side) + 1;
   // The original work budget applies before clipping. Each cell costs 26 units
   // of setup plus 64 for each of six arcs, even under a full-frame exclusion.
-  const work = 2 + rows * (6 + columns * (26 + 6 * 64));
+  const work = 2 + rows * (6 + Math.floor(columns) * (26 + 6 * 64));
   if (work > 2_800_000) throw new ToolError('LIMIT', 'Arc Switch grid exceeds computation limit');
 
   grid(columns, rows, (x, y) => {

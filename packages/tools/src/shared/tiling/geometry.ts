@@ -7,8 +7,10 @@ import { ToolError } from '../../../../sdk/src/index.js';
 export const pair = ({ x, y }: Point): Pair => [x, y];
 
 // Walk in paint order, including off-frame cells that advance the random stream.
-export function grid(columns: number, rows: number, visit: (column: number, row: number) => void) {
+export function grid(requestedColumns: number, rows: number, visit: (column: number, row: number) => void) {
   if (rows < 0 || rows > 1500) throw new ToolError('LIMIT', 'Tiling row count out of range');
+  // Near-step inputs retain their full precision for pitch. Only the loop count is truncated.
+  const columns = Math.floor(requestedColumns);
   for (let row = 0; row < rows; row++) {
     for (let column = 0; column < columns; column++) visit(column, row);
   }
