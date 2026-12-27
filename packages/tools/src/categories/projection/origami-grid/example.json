@@ -1,0 +1,29 @@
+{
+  "background": "#183cce",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "origami-grid",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 137,
+    "ink": [
+      "#ffffeb",
+      "#bddafe",
+      "#ff8351",
+      "#f4d73e"
+    ],
+    "gesture": [],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "n": 42,
+      "k": 203,
+      "gap": 12
+    }
+  }
+}

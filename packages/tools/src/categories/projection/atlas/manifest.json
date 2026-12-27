@@ -1,0 +1,66 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "atlas",
+  "title": "Atlas",
+  "ja": "経緯の球",
+  "description": "緯線と経線の密度を変えて、透明な球体を傾ける。",
+  "category": "Projection",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "経線",
+      "min": 8,
+      "max": 80,
+      "default": 39,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Meridians"
+    },
+    {
+      "id": "k",
+      "label": "傾き",
+      "min": 0,
+      "max": 90,
+      "default": 41,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Tilt (°)"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Tilt a transparent globe and vary the spacing of its meridians against 22 parallels.",
+  "keywords": [
+    "globe",
+    "meridians",
+    "latitude",
+    "球体",
+    "経線",
+    "緯線"
+  ],
+  "output": "path-group"
+}
