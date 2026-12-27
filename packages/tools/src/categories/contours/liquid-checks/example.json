@@ -1,0 +1,33 @@
+{
+  "background": "#fb4b23",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "liquid-checks",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 93,
+    "ink": [
+      "#241f23",
+      "#fff3c6",
+      "#f6b960",
+      "#68231f"
+    ],
+    "gesture": [
+      [
+        600,
+        400
+      ]
+    ],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "r": 56,
+      "gap": 12
+    }
+  }
+}

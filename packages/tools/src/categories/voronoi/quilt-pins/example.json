@@ -1,0 +1,28 @@
+{
+  "background": "#f6f6f2",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "quilt-pins",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 56,
+    "ink": [
+      "#14151b",
+      "#34373a",
+      "#14151b",
+      "#34373a"
+    ],
+    "gesture": [],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "n": 68,
+      "gap": 12
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "ripple-basin",
+  "title": "Ripple Basin",
+  "ja": "雨の盆地",
+  "description": "複数の波紋を重ねた面から高さの異なる線を切り出す。",
+  "category": "Contours",
+  "gesture": "drag",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "波長",
+      "min": 24,
+      "max": 130,
+      "default": 53,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Wavelength"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Drag between two ripple sources. A third seeded source adds overlapping waves, traced at different heights.",
+  "keywords": [
+    "contours",
+    "等高線",
+    "ripples",
+    "basin",
+    "波紋",
+    "盆地"
+  ],
+  "output": "path-group"
+}

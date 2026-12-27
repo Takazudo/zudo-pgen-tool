@@ -1,0 +1,57 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "river-glass",
+  "title": "River Glass",
+  "ja": "川ガラス",
+  "description": "各領域の重心と辺を結び、交互に透ける三角片を作る。",
+  "category": "Voronoi",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "破片",
+      "min": 12,
+      "max": 94,
+      "default": 48,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Shards"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Join each cell center to its edges and alternate solid and open triangular shards.",
+  "keywords": [
+    "Voronoi",
+    "ボロノイ",
+    "triangles",
+    "glass",
+    "shards",
+    "三角形",
+    "ガラス"
+  ],
+  "output": "path-group"
+}

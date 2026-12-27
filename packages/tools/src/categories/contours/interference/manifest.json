@@ -1,0 +1,66 @@
+{
+  "api": 1,
+  "version": "0.1.0",
+  "id": "interference",
+  "title": "Interference",
+  "ja": "二つの波を干渉",
+  "description": "二点からの距離を波に変換して合成。波の強さが揃う場所を抜き出す。",
+  "category": "Contours",
+  "gesture": "drag",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "period",
+      "label": "波長",
+      "type": "number",
+      "min": 52,
+      "max": 180,
+      "step": 1,
+      "default": 95,
+      "labelEn": "Wavelength"
+    },
+    {
+      "id": "ratio",
+      "label": "周波数比 ％",
+      "type": "number",
+      "min": 65,
+      "max": 144,
+      "step": 1,
+      "default": 114,
+      "labelEn": "Frequency ratio (%)"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 14,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Drag between two wave sources to trace equal amplitudes in their combined wave.",
+  "keywords": [
+    "contours",
+    "等高線",
+    "waves",
+    "interference",
+    "波源",
+    "干渉"
+  ],
+  "output": "path-group"
+}
