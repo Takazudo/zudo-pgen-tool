@@ -1,0 +1,85 @@
+{
+  "api": 1,
+  "id": "fray",
+  "version": "0.1.0",
+  "title": "Fray",
+  "ja": "端をほぐす",
+  "description": "輪郭に沿って細い糸を引き出し、引く向きに房を作る。",
+  "category": "Brush",
+  "gesture": "drag",
+  "inputs": [
+    {
+      "id": "source",
+      "label": "輪郭",
+      "geometry": "paths",
+      "select": "first",
+      "min": 1,
+      "max": 6,
+      "labelEn": "Contours"
+    },
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "count",
+      "label": "繊維の本数",
+      "type": "number",
+      "min": 30,
+      "max": 450,
+      "step": 1,
+      "default": 262,
+      "labelEn": "Fibers"
+    },
+    {
+      "id": "radius",
+      "label": "ほぐす範囲",
+      "type": "number",
+      "min": 100,
+      "max": 900,
+      "step": 1,
+      "default": 560,
+      "labelEn": "Radius"
+    },
+    {
+      "id": "curl",
+      "label": "癖",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 56,
+      "labelEn": "Curl"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 14,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Drag fine fibers from the contours of the selected paths into curling tufts.",
+  "keywords": [
+    "fiber",
+    "curl",
+    "fringe",
+    "繊維",
+    "糸",
+    "房"
+  ],
+  "output": "path-group"
+}

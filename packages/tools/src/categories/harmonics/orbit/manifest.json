@@ -1,0 +1,85 @@
+{
+  "api": 1,
+  "version": "0.1.0",
+  "id": "orbit",
+  "title": "Orbit",
+  "ja": "枠の周りを周回",
+  "description": "複数のレイヤーの中心に、長さと傾きが少しずつ異なる軌道を描く。",
+  "category": "Harmonics",
+  "gesture": "drag",
+  "inputs": [
+    {
+      "id": "source",
+      "label": "基準の枠",
+      "geometry": "bounds",
+      "select": "pair",
+      "min": 1,
+      "max": 10,
+      "labelEn": "Reference bounds"
+    },
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "rings",
+      "label": "軌道数",
+      "type": "number",
+      "min": 3,
+      "max": 32,
+      "step": 1,
+      "default": 13,
+      "labelEn": "Orbits"
+    },
+    {
+      "id": "tilt",
+      "label": "角度の差",
+      "type": "number",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 7,
+      "labelEn": "Tilt increment (degrees)"
+    },
+    {
+      "id": "size",
+      "label": "軌道半径",
+      "type": "number",
+      "min": 65,
+      "max": 390,
+      "step": 1,
+      "default": 252,
+      "labelEn": "Orbit radius"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 14,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Drag to orient elliptical orbits around selected layer centers. Each orbit varies in length and tilt and carries a seeded marker.",
+  "keywords": [
+    "ellipse",
+    "orbit",
+    "satellite",
+    "楕円",
+    "軌道",
+    "衛星"
+  ],
+  "output": "path-group"
+}

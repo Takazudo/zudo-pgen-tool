@@ -1,0 +1,80 @@
+{
+  "api": 1,
+  "version": "0.1.0",
+  "id": "echo",
+  "title": "Echo",
+  "ja": "輪郭を押し出す",
+  "description": "元の線を少しずつ回しながらずらし、版を重ねたような奥行きを作る。",
+  "category": "Offset",
+  "gesture": "drag",
+  "inputs": [
+    {
+      "id": "source",
+      "label": "輪郭",
+      "geometry": "paths",
+      "select": "first",
+      "min": 1,
+      "max": 6,
+      "labelEn": "Contours"
+    },
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "steps",
+      "label": "版の枚数",
+      "type": "number",
+      "min": 2,
+      "max": 46,
+      "step": 1,
+      "default": 25,
+      "labelEn": "Copies"
+    },
+    {
+      "id": "angle",
+      "label": "総回転角",
+      "type": "number",
+      "min": -180,
+      "max": 180,
+      "step": 1,
+      "default": 24,
+      "labelEn": "Total rotation"
+    },
+    {
+      "id": "taper",
+      "label": "先を絞る",
+      "type": "boolean",
+      "default": true,
+      "labelEn": "Taper"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 14,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Drag to stack shifted, gradually rotated copies of a contour for a sense of depth.",
+  "keywords": [
+    "rotation",
+    "depth",
+    "重ね刷り",
+    "回転"
+  ],
+  "output": "path-group"
+}

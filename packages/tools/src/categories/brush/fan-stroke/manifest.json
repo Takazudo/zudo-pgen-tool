@@ -1,0 +1,75 @@
+{
+  "api": 1,
+  "id": "fan-stroke",
+  "version": "0.2.0",
+  "title": "Fan Stroke",
+  "ja": "扇の連なり",
+  "description": "曲がり方向を拾い、線の片側だけに幾重もの扇を開く。",
+  "category": "Brush",
+  "gesture": "stroke",
+  "inputs": [
+    {
+      "id": "source",
+      "label": "参照する線",
+      "geometry": "paths",
+      "select": "none",
+      "min": 0,
+      "max": 1,
+      "labelEn": "Source path"
+    },
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "扇",
+      "min": 5,
+      "max": 32,
+      "default": 13,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Fans"
+    },
+    {
+      "id": "s",
+      "label": "開き",
+      "min": 18,
+      "max": 180,
+      "default": 108,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Opening angle (°)"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Open a row of ribbed fans on one side of a stroke, following its bends.",
+  "keywords": [
+    "fan",
+    "arc",
+    "ribs",
+    "扇",
+    "円弧",
+    "骨"
+  ],
+  "output": "path-group"
+}

@@ -1,0 +1,56 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "pearl-chains",
+  "title": "Pearl Chains",
+  "ja": "細胞の連なり",
+  "description": "近接グラフの辺の中点に向けて粒を小さくし、節に空洞を残す。",
+  "category": "Spatial",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "節",
+      "min": 12,
+      "max": 65,
+      "default": 38,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Nodes"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Box clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "String beads between hollow nodes, tapering their size toward the middle of each chain.",
+  "keywords": [
+    "beads",
+    "chains",
+    "nodes",
+    "粒",
+    "連鎖",
+    "節"
+  ],
+  "output": "path-group"
+}
