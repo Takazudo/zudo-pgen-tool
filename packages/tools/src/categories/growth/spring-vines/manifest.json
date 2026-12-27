@@ -1,0 +1,66 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "spring-vines",
+  "title": "Spring Vines",
+  "ja": "巻きひげ",
+  "description": "線をなぞって、左右交互に先の丸まる蔓を巻き付ける。",
+  "category": "Growth",
+  "gesture": "stroke",
+  "inputs": [
+    {
+      "id": "source",
+      "label": "参照する線",
+      "geometry": "paths",
+      "select": "none",
+      "min": 0,
+      "max": 1,
+      "labelEn": "Reference path"
+    },
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "つる",
+      "min": 6,
+      "max": 65,
+      "default": 25,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Tendrils"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Follow a stroke or reference path with curling tendrils that alternate between sides.",
+  "keywords": [
+    "vines",
+    "tendrils",
+    "spiral",
+    "stroke",
+    "つる",
+    "螺旋",
+    "線"
+  ],
+  "output": "path-group"
+}

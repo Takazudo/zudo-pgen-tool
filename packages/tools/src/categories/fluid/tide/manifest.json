@@ -1,0 +1,68 @@
+{
+  "api": 1,
+  "version": "0.1.0",
+  "id": "tide",
+  "title": "Tide",
+  "ja": "隙間に流す",
+  "description": "選んだ枠の外をうねる流線で満たす。ドラッグの向きが流れの軸になる。",
+  "category": "Fluid",
+  "gesture": "drag",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "all",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "spacing",
+      "label": "波の間隔",
+      "type": "number",
+      "min": 9,
+      "max": 48,
+      "step": 1,
+      "default": 16,
+      "labelEn": "Wave spacing"
+    },
+    {
+      "id": "height",
+      "label": "振幅",
+      "type": "number",
+      "min": 5,
+      "max": 160,
+      "step": 1,
+      "default": 81,
+      "labelEn": "Amplitude"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 18,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Drag to set the direction of waves that fill the space around the selected boxes.",
+  "keywords": [
+    "fluid",
+    "流体",
+    "wave",
+    "spacing",
+    "amplitude",
+    "波",
+    "間隔",
+    "振幅"
+  ],
+  "output": "path-group"
+}

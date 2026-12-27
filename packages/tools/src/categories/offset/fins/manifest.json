@@ -1,0 +1,63 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "fins",
+  "title": "Fins",
+  "ja": "ひれ",
+  "description": "輪郭を片側だけ拡張し、三角形のひれを波打たせる。",
+  "category": "Offset",
+  "gesture": "stroke",
+  "inputs": [
+    {
+      "id": "source",
+      "label": "参照する線",
+      "geometry": "paths",
+      "select": "none",
+      "min": 0,
+      "max": 1,
+      "labelEn": "Reference path"
+    },
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "ひれ",
+      "min": 16,
+      "max": 105,
+      "default": 51,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Fins"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Fan a wave of triangular fins along one side of a contour.",
+  "keywords": [
+    "wave",
+    "triangles",
+    "三角形",
+    "ひれ"
+  ],
+  "output": "path-group"
+}

@@ -1,0 +1,56 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "fern-study",
+  "title": "Fern Study",
+  "ja": "羊歯の標本",
+  "description": "葉軸を曲げ、両側に生じる羽片の長さを正弦曲線で絞る。",
+  "category": "Growth",
+  "gesture": "drag",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "羽片",
+      "min": 8,
+      "max": 54,
+      "default": 33,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Leaflets"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Bend the frond along the drag and taper the leaflets on both sides with a sine curve.",
+  "keywords": [
+    "fern",
+    "frond",
+    "leaflet",
+    "シダ",
+    "葉",
+    "羽片"
+  ],
+  "output": "path-group"
+}

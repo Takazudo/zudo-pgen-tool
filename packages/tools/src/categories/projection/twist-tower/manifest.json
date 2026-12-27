@@ -1,0 +1,66 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "twist-tower",
+  "title": "Twist Tower",
+  "ja": "糸の塔",
+  "description": "上下の円を別々に回し、直線だけで腰のくびれた立体を作る。",
+  "category": "Projection",
+  "gesture": "run",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "糸",
+      "min": 24,
+      "max": 205,
+      "default": 98,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Threads per direction"
+    },
+    {
+      "id": "k",
+      "label": "ねじり",
+      "min": 15,
+      "max": 170,
+      "default": 124,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Twist (°)"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Join two offset rings with straight threads running in both directions to form a narrow waist.",
+  "keywords": [
+    "tower",
+    "strings",
+    "hyperboloid",
+    "塔",
+    "糸",
+    "くびれ"
+  ],
+  "output": "path-group"
+}

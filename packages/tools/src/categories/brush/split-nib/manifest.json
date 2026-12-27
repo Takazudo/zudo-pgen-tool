@@ -1,0 +1,75 @@
+{
+  "api": 1,
+  "id": "split-nib",
+  "version": "0.2.0",
+  "title": "Split Nib",
+  "ja": "割れたペン先",
+  "description": "傾けたペンで線をなぞる。Composer では複数の線に同じペンを通せる。",
+  "category": "Brush",
+  "gesture": "stroke",
+  "inputs": [
+    {
+      "id": "source",
+      "label": "参照する線",
+      "geometry": "paths",
+      "select": "none",
+      "min": 0,
+      "max": 8,
+      "labelEn": "Source path"
+    },
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "k",
+      "label": "ペン角度",
+      "min": 0,
+      "max": 180,
+      "default": 66,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Pen angle (°)"
+    },
+    {
+      "id": "r",
+      "label": "ペン幅",
+      "min": 10,
+      "max": 180,
+      "default": 112,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Nib width"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Trace a stroke with an angled split pen. Select several paths to apply the same nib to each.",
+  "keywords": [
+    "pen",
+    "nib",
+    "calligraphy",
+    "ペン",
+    "筆先",
+    "カリグラフィー"
+  ],
+  "output": "path-group"
+}

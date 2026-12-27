@@ -1,0 +1,37 @@
+{
+  "background": "#fb4b23",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "fringe-lines",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 100,
+    "ink": [
+      "#241f23",
+      "#fff3c6",
+      "#f6b960",
+      "#68231f"
+    ],
+    "gesture": [
+      [
+        370,
+        346
+      ],
+      [
+        855,
+        478
+      ]
+    ],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "n": 23,
+      "gap": 12
+    }
+  }
+}

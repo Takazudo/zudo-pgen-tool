@@ -1,0 +1,66 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "mod-table",
+  "title": "Mod Table",
+  "ja": "かけ算の円",
+  "description": "円周上の番号を定数倍した行き先へ結び、包絡線を浮かべる。",
+  "category": "Harmonics",
+  "gesture": "point",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Bounds to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "点数",
+      "min": 50,
+      "max": 650,
+      "default": 299,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Points"
+    },
+    {
+      "id": "k",
+      "label": "倍率",
+      "min": 2,
+      "max": 27,
+      "default": 4,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Multiplier"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Clearance"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Pick a center and connect each numbered point on a circle to its multiple to reveal an envelope of chords.",
+  "keywords": [
+    "multiplication",
+    "chords",
+    "circle",
+    "かけ算",
+    "円",
+    "弦"
+  ],
+  "output": "path-group"
+}

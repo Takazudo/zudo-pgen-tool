@@ -1,0 +1,56 @@
+{
+  "api": 1,
+  "version": "0.1.0",
+  "id": "guilloche",
+  "title": "Guilloché",
+  "ja": "細線の花紋",
+  "description": "回転する二つの円の比を変え、重なる細線で幾何学の花紋を作る。",
+  "category": "Harmonics",
+  "gesture": "drag",
+  "inputs": [],
+  "params": [
+    {
+      "id": "lobes",
+      "label": "花弁数",
+      "type": "number",
+      "min": 3,
+      "max": 24,
+      "step": 1,
+      "default": 11,
+      "labelEn": "Lobes"
+    },
+    {
+      "id": "bands",
+      "label": "線の層",
+      "type": "number",
+      "min": 2,
+      "max": 30,
+      "step": 1,
+      "default": 16,
+      "labelEn": "Bands"
+    },
+    {
+      "id": "style",
+      "label": "軌跡",
+      "type": "enum",
+      "options": [
+        "内転",
+        "外転"
+      ],
+      "default": "内転",
+      "labelEn": "Rolling direction"
+    }
+  ],
+  "seeded": false,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Drag from the center to set the radius and direction of a rosette traced by two rotating circles.",
+  "keywords": [
+    "rosette",
+    "guilloche",
+    "spirograph",
+    "花紋",
+    "回転"
+  ],
+  "output": "path-group"
+}

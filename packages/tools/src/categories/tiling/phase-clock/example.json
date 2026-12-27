@@ -1,0 +1,33 @@
+{
+  "background": "#121d2b",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "phase-clock",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 108,
+    "ink": [
+      "#ffcd70",
+      "#fe6843",
+      "#48c4be",
+      "#fff5d5"
+    ],
+    "gesture": [
+      [
+        600,
+        400
+      ]
+    ],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "n": 15,
+      "gap": 12
+    }
+  }
+}

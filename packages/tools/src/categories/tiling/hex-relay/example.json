@@ -1,0 +1,28 @@
+{
+  "background": "#f4eedc",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "hex-relay",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 105,
+    "ink": [
+      "#1a302e",
+      "#e54e27",
+      "#2354ad",
+      "#bb8e39"
+    ],
+    "gesture": [],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "r": 72,
+      "gap": 12
+    }
+  }
+}

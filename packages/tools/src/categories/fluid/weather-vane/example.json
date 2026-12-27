@@ -1,0 +1,37 @@
+{
+  "background": "#0c302d",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "weather-vane",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 64,
+    "ink": [
+      "#efefb3",
+      "#76d1a7",
+      "#ffbd52",
+      "#f2644d"
+    ],
+    "gesture": [
+      [
+        370,
+        346
+      ],
+      [
+        855,
+        478
+      ]
+    ],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "pitch": 39,
+      "gap": 12
+    }
+  }
+}
