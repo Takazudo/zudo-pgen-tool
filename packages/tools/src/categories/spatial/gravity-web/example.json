@@ -1,0 +1,34 @@
+{
+  "background": "#e1d5ff",
+  "layers": [],
+  "call": {
+    "api": 1,
+    "tool": "gravity-web",
+    "version": "0.2.0",
+    "frame": [
+      1200,
+      800
+    ],
+    "seed": 85,
+    "ink": [
+      "#463384",
+      "#13162b",
+      "#ef441b",
+      "#636bd4"
+    ],
+    "gesture": [
+      [
+        600,
+        400
+      ]
+    ],
+    "refs": {
+      "avoid": []
+    },
+    "params": {
+      "n": 169,
+      "pull": 79,
+      "gap": 12
+    }
+  }
+}

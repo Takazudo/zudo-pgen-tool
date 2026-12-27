@@ -1,0 +1,66 @@
+{
+  "api": 1,
+  "version": "0.1.0",
+  "id": "rain",
+  "title": "Rain",
+  "ja": "雨陰を作る",
+  "description": "上流から飛んできた線は、最初に出会う枠で止まる。下流には長い影が残る。",
+  "category": "Spatial",
+  "gesture": "drag",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "lines",
+      "label": "雨の密度",
+      "type": "number",
+      "min": 50,
+      "max": 460,
+      "step": 1,
+      "default": 270,
+      "labelEn": "Rain density"
+    },
+    {
+      "id": "drop",
+      "label": "雨脚の長さ",
+      "type": "number",
+      "min": 30,
+      "max": 270,
+      "step": 1,
+      "default": 149,
+      "labelEn": "Streak length"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 10,
+      "labelEn": "Box clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Drag to direct the rain. Each streak stops at the first selected box, leaving a long shadow behind it.",
+  "keywords": [
+    "rain",
+    "shadow",
+    "streaks",
+    "雨",
+    "影",
+    "雨脚"
+  ],
+  "output": "path-group"
+}

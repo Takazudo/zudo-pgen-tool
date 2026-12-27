@@ -1,0 +1,66 @@
+{
+  "api": 1,
+  "version": "0.2.0",
+  "id": "gravity-web",
+  "title": "Gravity Web",
+  "ja": "重力レンズ",
+  "description": "結び目の近くを通る線を、クリックした中心へ引き寄せる。",
+  "category": "Spatial",
+  "gesture": "point",
+  "inputs": [
+    {
+      "id": "avoid",
+      "label": "避ける枠",
+      "geometry": "bounds",
+      "select": "text",
+      "min": 0,
+      "max": 24,
+      "labelEn": "Boxes to avoid"
+    }
+  ],
+  "params": [
+    {
+      "id": "n",
+      "label": "点",
+      "min": 44,
+      "max": 246,
+      "default": 169,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Points"
+    },
+    {
+      "id": "pull",
+      "label": "引力",
+      "min": 5,
+      "max": 94,
+      "default": 79,
+      "type": "number",
+      "step": 1,
+      "labelEn": "Attraction"
+    },
+    {
+      "id": "gap",
+      "label": "枠からの余白",
+      "type": "number",
+      "min": 0,
+      "max": 64,
+      "step": 1,
+      "default": 12,
+      "labelEn": "Box clearance"
+    }
+  ],
+  "seeded": true,
+  "createdDate": "2026-12-26",
+  "updatedDate": "2026-12-26",
+  "descriptionEn": "Pull links toward the chosen point. Links with nearby midpoints bend the most.",
+  "keywords": [
+    "gravity",
+    "attraction",
+    "web",
+    "引力",
+    "中心",
+    "網"
+  ],
+  "output": "path-group"
+}
