@@ -67,3 +67,30 @@ test('examples must execute twice, draw something and agree', async () => {
   let width = 1;
   await assert.rejects(sample((ctx, draw) => draw.line(ctx.gesture, 0, width++)), /unstable output/);
 });
+
+test('year zero is invalid for writers and sorts with unknowns for readers', () => {
+  const zero = '0000-01-01';
+  assert.throws(() => checkMetadata({ ...manifest, createdDate: zero }), /calendar dates/);
+  const mixed = [{}, { createdDate: zero, updatedDate: zero }, manifest, { updatedDate: null }];
+  for (const mode of ['createdAsc', 'createdDesc', 'updatedAsc', 'updatedDesc'])
+    assert.deepEqual(sorted(mixed, mode), [manifest, mixed[0], mixed[1], mixed[3]], mode);
+});
+
+test('resolved geometry distinguishes identical drawings and detects alternating loads', async () => {
+  const row = { ...manifest, inputs: [{ ...slot, geometry: 'bounds' }] };
+  const sample = left => checkSample(row, async () => ({
+    manifest: row,
+    run(ctx, draw) { draw.line(ctx.gesture); },
+    loadExample: async () => ({
+      background: '#eeeeee',
+      layers: [{ type: 'text', id: 'one', box: [left(), 1, 20, 20] }],
+      call: { ...call, refs: { source: ['one'] } },
+    }),
+  }));
+  const original = await sample(() => 1);
+  const shifted = await sample(() => 0);
+  assert.equal(original.output, shifted.output);
+  assert.notDeepEqual(original.input, shifted.input);
+  let x = 1;
+  await assert.rejects(sample(() => x--), /unstable example/);
+});

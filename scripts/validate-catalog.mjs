@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { hash } from 'node:crypto';
-import { run, toDrawing, validateManifest } from '../packages/tools/dist/sdk/src/index.js';
+import { resolve, run, toDrawing, validateManifest } from '../packages/tools/dist/sdk/src/index.js';
 
 const counts = {
   Brush: 15, Contours: 12, Fluid: 11, Growth: 11, Harmonics: 12,
@@ -10,7 +10,7 @@ const counts = {
 // Independent reference fingerprints in canonical order. Never derive these from the build.
 const identities = '31876e73944ab6c302c838f060cb7435d0cffed120ebd0a22d548bf2ff400183';
 const definitions = 'efe4013dc537e91a40f7c3bb522f23127b5b032c02f63ceb194b706b6905c48b';
-const invocations = 'e3fae98b82e27a8573d72b575e359924fd8bd8c334c0cabcd1d34c3f6b6a89bf';
+const invocations = '19b46eb0dd7763229be09b0ee688b031bcbd514012de33a88757cae49ff80413';
 const samples = 'efc33597c4a6399ca0f585b3c7c425c8763e7b5615c97bfdbea2b90236aa8091';
 const digest = value => hash('sha256', JSON.stringify(value));
 
@@ -55,10 +55,11 @@ export async function checkSample(row, loadTool) {
   async function render() {
     const { background, call, layers } = await tool.loadExample();
     assert.match(background, /^#[0-9a-f]{6}$/i, row.id + ' preview background');
+    const input = [background, structuredClone(call), resolve(row, layers, call)];
     const group = run(tool, layers, call);
     assert(group.paths.length, row.id + ' empty output');
     toDrawing(group);
-    return { input: [background, call], output: digest(group) };
+    return { input, output: digest(group) };
   }
   const first = await render();
   const again = await render();
@@ -74,7 +75,7 @@ export function checkThumbnails(rows, renderedIds) {
 
 function validDay(value) {
   return typeof value === 'string' && /^\d{4}-\d\d-\d\d$/.test(value) &&
-    Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+    !value.startsWith('0000') && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 }
 
 // Reader oracle for canonical input. Writers always go through validateManifest.
@@ -96,7 +97,7 @@ export async function validateCatalog(catalog, loadTool) {
   const results = [];
   for (const row of catalog) results.push(await checkSample(row, loadTool));
   const inputs = JSON.stringify(results.map(r => r.input), orderedKeys);
-  assert.equal(hash('sha256', inputs), invocations, 'Preview background or call drift');
+  assert.equal(hash('sha256', inputs), invocations, 'Preview background, call or resolved geometry drift');
   const outputs = results.map(r => r.output);
   assert.equal(new Set(outputs).size, 120, 'Duplicate example output');
   assert.equal(digest(outputs), samples, 'Canonical example output drift');
