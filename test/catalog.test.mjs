@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { manifest, call, slot } from './fixtures.mjs';
-import { checkCollection, checkMetadata, checkSample, checkThumbnails, sorted } from '../scripts/validate-catalog.mjs';
+import { catalog } from '../packages/tools/dist/tools/src/generated/catalog.js';
+import { loadTool } from '../packages/tools/dist/tools/src/generated/loaders.js';
+import { search, sorted as viewerSorted } from '../packages/lab/web/model.js';
+import { validateCatalog, checkCollection, checkMetadata, checkSample, checkThumbnails, sorted } from '../scripts/validate-catalog.mjs';
 
 const rows = [
   { id: 'z', createdDate: '2024-02-29', updatedDate: '2026-12-26' },
@@ -93,4 +96,25 @@ test('resolved geometry distinguishes identical drawings and detects alternating
   assert.notDeepEqual(original.input, shifted.input);
   let x = 1;
   await assert.rejects(sample(() => x--), /unstable example/);
+});
+
+test('the complete built catalog reproduces the initial examples', async () => {
+  await validateCatalog(catalog, loadTool);
+});
+
+test('viewer date modes agree with the reader on mixed and integrated dates', () => {
+  const mixed = [...rows, { id: 'zero', createdDate: '0000-01-01', updatedDate: '0000-01-01' }];
+  for (const input of [mixed, catalog]) {
+    for (const mode of Object.keys(expected))
+      assert.deepEqual(viewerSorted(input, mode).map(r => r.id), sorted(input, mode).map(r => r.id), mode);
+  }
+});
+
+test('viewer search finds each tool by bilingual metadata and every keyword', () => {
+  for (const row of catalog) {
+    for (const query of [row.id, row.title, row.ja, row.description, row.descriptionEn, ...row.keywords]) {
+      const results = search(catalog, { query, category: row.category });
+      assert(results.some(r => r.id === row.id), row.id + ' missing from search');
+    }
+  }
 });

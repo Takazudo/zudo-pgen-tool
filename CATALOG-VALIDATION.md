@@ -9,7 +9,7 @@ node --test test/catalog.test.mjs
 node scripts/validate-catalog.mjs
 ```
 
-The existing CI test glob includes the synthetic catalog tests. They exercise metadata errors, ordering, thumbnail coverage and sample failures without adding tools to the package. The final command separately requires the freshly built **complete** catalog. It fails on empty and partial builds. Run it on the integrated head after all ten categories land and add it to required CI during integration. Rebuild before checking a changed tree.
+The existing CI test glob runs the strict catalog check, viewer model checks and synthetic failure cases. Empty and partial builds fail. The final two commands rerun the focused tests and the standalone validator against the latest build. Rebuild before checking a changed tree.
 
 ## Initial baseline
 
@@ -21,6 +21,13 @@ Only selected bounds and contours exposed to the tool by the resolver enter the 
 
 ## Viewer integration
 
-After T12 and all categories integrate, rerun the commands above. In the viewer tests, compare all five modes against `sorted` from `scripts/validate-catalog.mjs` using canonical input for every sort. Include the mixed dates in `test/catalog.test.mjs`. Year zero, invalid calendar dates and unknown legacy values sort last even in descending order. Equal dates retain canonical order. New manifests must always have valid ordered calendar dates.
+The focused tests compare all five viewer modes with the reader oracle on mixed dates and the complete catalog. Year zero, invalid calendar dates and unknown legacy values sort last even in descending order. Equal dates retain canonical order. New manifests must always have valid ordered calendar dates. The tests also exercise search by ID, both names, both descriptions and each keyword within the category.
 
-Visit every gallery entry, including those loaded on scroll. Pass the catalog and IDs of successfully painted, nonempty previews to `checkThumbnails` once per gallery run. Include each displayed card once and exclude placeholders and error states. Check the rendered previews visually and exercise English and Japanese titles, descriptions and keyword searches. The standalone command checks preview inputs and drawing data only. Script checks cannot establish translation quality, search behavior or actual browser rendering.
+Run the [lab checks](packages/lab/README.md#verification) for actual previews, details and source panels. The browser test uses Python Playwright and Chromium.
+
+```sh
+pnpm -C packages/lab test
+python3 packages/lab/test/browser.py
+```
+
+Confirm coverage of 120 previews, including cards loaded on scroll. The synthetic thumbnail check rejects missing or repeated IDs. Review rendered previews and translation quality separately. The standalone validator checks drawing data and preview inputs only.
