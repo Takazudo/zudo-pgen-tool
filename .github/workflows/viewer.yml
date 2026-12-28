@@ -1,0 +1,88 @@
+name: Tool viewer
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/viewer.yml
+      - scripts/viewer/**
+  workflow_dispatch:
+    inputs:
+      deploy:
+        type: boolean
+        description: Deploy the checked static viewer to zudo-pgen-tool.zudolab.dev
+        default: false
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  rehearse:
+    if: ${{ !inputs.deploy }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - &checkout
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+        with:
+          persist-credentials: false
+      - &pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - &node
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+      - &build
+        name: Build and test the viewer
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm -C packages/lab test
+      - &check
+        id: check
+        name: Check the Worker and all static assets without credentials
+        run: bash scripts/viewer/rehearse.sh
+
+  deploy:
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.deploy &&
+      github.repository == 'Takazudo/zudo-pgen-tool' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency: tool-viewer-production
+    environment: viewer-production
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *build
+      - *check
+      - name: Require the checked commit to still be main
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+      - name: Deploy this prebuilt viewer from current main
+        working-directory: ${{ steps.check.outputs.stage }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_SEND_TELEMETRY: 'false'
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          test -n "$CLOUDFLARE_API_TOKEN"
+          node_modules/.bin/cf deploy --prebuilt --mode production --no-provision
+      - name: Compare the public root, modules and source with the local build
+        working-directory: packages/lab/dist
+        run: |
+          set -euo pipefail
+          for file in index.html app.js styles.css catalog.js paper/index.js collection/sdk/src/index.js \
+            collection/tools/src/categories/fluid/tide/run.js source/tide.txt; do
+            accept='*/*'
+            if [[ "$file" == index.html ]]; then accept=text/html; fi
+            status=$(curl --fail --silent --show-error --compressed --max-time 20 --retry 4 --retry-all-errors \
+              -H "Accept: $accept" -o "$RUNNER_TEMP/response" -w '%{http_code}' \
+              "https://zudo-pgen-tool.zudolab.dev/${file#index.html}")
+            test "$status" = 200
+            cmp "$RUNNER_TEMP/response" "$file"
+          done
