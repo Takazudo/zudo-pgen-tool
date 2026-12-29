@@ -2,9 +2,8 @@ name: Tool viewer
 
 on:
   pull_request:
-    paths:
-      - .github/workflows/viewer.yml
-      - scripts/viewer/**
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       deploy:
@@ -18,7 +17,9 @@ permissions:
 
 jobs:
   rehearse:
-    if: ${{ !inputs.deploy }}
+    if: >-
+      github.event_name == 'pull_request' || vars.CLOUDFLARE_DEPLOY != 'on' ||
+      (github.event_name == 'workflow_dispatch' && !inputs.deploy)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -45,11 +46,14 @@ jobs:
 
   deploy:
     if: >-
-      github.event_name == 'workflow_dispatch' && inputs.deploy &&
-      github.repository == 'Takazudo/zudo-pgen-tool' && github.ref == 'refs/heads/main'
+      github.repository == 'Takazudo/zudo-pgen-tool' && github.ref == 'refs/heads/main' &&
+      vars.CLOUDFLARE_DEPLOY == 'on' &&
+      (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy))
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    concurrency: tool-viewer-production
+    concurrency:
+      group: tool-viewer-production
+      cancel-in-progress: false
     environment: viewer-production
     steps:
       - *checkout
@@ -57,9 +61,16 @@ jobs:
       - *node
       - *build
       - *check
-      - name: Require the checked commit to still be main
+      - name: Recheck the prebuilt output and current main before upload
+        env:
+          ENABLED: ${{ vars.CLOUDFLARE_DEPLOY }}
+          STAGE: ${{ steps.check.outputs.stage }}
         run: |
+          set -euo pipefail
+          test "$ENABLED" = on
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --quiet HEAD -- scripts/viewer .github/workflows/viewer.yml
+          bash scripts/viewer/verify.sh "$STAGE"
           test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
       - name: Deploy this prebuilt viewer from current main
         working-directory: ${{ steps.check.outputs.stage }}
